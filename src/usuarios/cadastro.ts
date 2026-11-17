@@ -1,5 +1,6 @@
 import { isUniqueConstraintViolation } from '@prisma/orm-family-sql/errors';
 import { criarUsuarioSchema } from '../validations/usuario.ts';
+import { detalhesErroSeguro } from './erro-seguro.ts';
 
 type DadosUsuario = {
   nome: string;
@@ -37,8 +38,11 @@ export function criarHandlerCadastroUsuario(dependencias: DependenciasCadastro) 
       return respostaDadosInvalidos();
     }
 
+    let etapa: 'hash' | 'persistencia' = 'hash';
+
     try {
       const senha = await dependencias.hashSenha(validacao.data.senha);
+      etapa = 'persistencia';
       const usuario = await dependencias.criarUsuario({
         nome: validacao.data.nome,
         email: validacao.data.email,
@@ -55,7 +59,13 @@ export function criarHandlerCadastroUsuario(dependencias: DependenciasCadastro) 
       }
 
       // Não registrar o erro bruto: driver e query podem incluir dados sensíveis.
-      console.error('Falha inesperada ao cadastrar usuário.');
+      console.error(
+        JSON.stringify({
+          evento: 'falha_cadastro_usuario',
+          etapa,
+          ...detalhesErroSeguro(erro),
+        }),
+      );
       return Response.json(
         { erro: 'Não foi possível cadastrar o usuário.' },
         { status: 500 },

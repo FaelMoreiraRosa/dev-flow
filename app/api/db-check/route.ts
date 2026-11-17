@@ -1,4 +1,17 @@
 import { db } from "../../../src/prisma/db";
+import { detalhesErroSeguro } from "../../../src/usuarios/erro-seguro";
+
+function destinoBancoSeguro() {
+  try {
+    const url = new URL(process.env["DATABASE_URL"]!);
+    return {
+      address: url.hostname,
+      port: Number(url.port || 5432),
+    };
+  } catch {
+    return {};
+  }
+}
 
 export async function GET() {
   try {
@@ -10,7 +23,12 @@ export async function GET() {
       conectado: true,
     });
   } catch (error) {
-    console.error("Erro ao consultar o banco:", error);
+    console.error(JSON.stringify({
+      evento: "falha_verificacao_banco",
+      etapa: "consulta_prisma",
+      ...destinoBancoSeguro(),
+      ...detalhesErroSeguro(error),
+    }));
 
     return Response.json(
       {

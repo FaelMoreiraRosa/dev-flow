@@ -111,13 +111,25 @@ test('converte violação de unicidade do PostgreSQL em HTTP 409', async () => {
 
 test('retorna erro genérico para falhas inesperadas', async () => {
   const logOriginal = console.error;
-  console.error = () => {};
+  let registroLog: Record<string, unknown> | undefined;
+  console.error = (...argumentos) => {
+    registroLog = JSON.parse(String(argumentos[0])) as Record<string, unknown>;
+  };
 
   try {
     const post = criarHandlerCadastroUsuario({
       hashSenha: async () => '$argon2id$hash-de-teste',
       criarUsuario: async () => {
-        throw new Error('segredo interno');
+        throw Object.assign(new Error('segredo interno'), {
+          code: 'P1001',
+          errno: -111,
+          syscall: 'connect',
+          address: 'localhost',
+          port: 5433,
+          transient: true,
+          email: 'nao-registrar@example.com',
+          cause: Object.assign(new Error('causa confidencial'), { code: 'DB_CONN' }),
+        });
       },
     });
 
@@ -127,6 +139,53 @@ test('retorna erro genérico para falhas inesperadas', async () => {
     assert.deepEqual(await resposta.json(), {
       erro: 'Não foi possível cadastrar o usuário.',
     });
+    assert.deepEqual(registroLog, {
+      evento: 'falha_cadastro_usuario',
+      etapa: 'persistencia',
+      name: 'Error',
+      code: 'P1001',
+      errno: -111,
+      syscall: 'connect',
+      address: 'localhost',
+      port: 5433,
+      transient: true,
+      causas: [{ name: 'Error', code: 'DB_CONN' }],
+    });
+    assert.equal(JSON.stringify(registroLog).includes('segredo interno'), false);
+    assert.equal(JSON.stringify(registroLog).includes('causa confidencial'), false);
+    assert.equal(JSON.stringify(registroLog).includes('nao-registrar@example.com'), false);
+  } finally {
+    console.error = logOriginal;
+  }
+});
+
+test('identifica falha no hash sem registrar o erro bruto', async () => {
+  const logOriginal = console.error;
+  let registroLog: Record<string, unknown> | undefined;
+  console.error = (...argumentos) => {
+    registroLog = JSON.parse(String(argumentos[0])) as Record<string, unknown>;
+  };
+
+  try {
+    const post = criarHandlerCadastroUsuario({
+      hashSenha: async () => {
+        throw Object.assign(new Error('detalhe sensível do hash'), { code: 'ERR_ARGON2_TEST' });
+      },
+      criarUsuario: async () => {
+        throw new Error('não deveria persistir');
+      },
+    });
+
+    const resposta = await post(requisicao(JSON.stringify(dadosValidos)));
+
+    assert.equal(resposta.status, 500);
+    assert.deepEqual(registroLog, {
+      evento: 'falha_cadastro_usuario',
+      etapa: 'hash',
+      name: 'Error',
+      code: 'ERR_ARGON2_TEST',
+    });
+    assert.equal(JSON.stringify(registroLog).includes('detalhe sensível'), false);
   } finally {
     console.error = logOriginal;
   }
