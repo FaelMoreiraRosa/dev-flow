@@ -91,6 +91,12 @@ export default function Home() {
             Visão geral
           </a>
           <Link
+            className="text-sm font-medium text-[#53615a] transition hover:text-[#17231e]"
+            href="/login"
+          >
+            Entrar
+          </Link>
+          <Link
             className="rounded-full bg-[#17231e] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2c4035] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17231e]"
             href="/cadastro"
           >

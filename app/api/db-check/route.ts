@@ -14,6 +14,12 @@ function destinoBancoSeguro() {
 }
 
 export async function GET() {
+  // Diagnóstico só para desenvolvimento: em produção a rota finge que não existe,
+  // para não revelar a ninguém o estado da conexão com o banco.
+  if (process.env.NODE_ENV === 'production') {
+    return new Response(null, { status: 404 });
+  }
+
   try {
     await db.orm.public.Usuario.aggregate((a) => ({
       total: a.count(),

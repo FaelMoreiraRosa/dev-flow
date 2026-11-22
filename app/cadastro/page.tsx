@@ -72,7 +72,13 @@ export default function CadastroPage() {
 
             <CadastroForm />
           </div>
-          <p className="mt-6 text-center text-xs leading-5 text-[#89938c]">
+          <p className="mt-6 text-center text-sm text-[#68756d]">
+            Já tem conta?{' '}
+            <Link className="font-semibold text-[#17231e] underline underline-offset-4" href="/login">
+              Entrar
+            </Link>
+          </p>
+          <p className="mt-3 text-center text-xs leading-5 text-[#89938c]">
             Ao criar sua conta, sua senha é protegida antes de ser armazenada.
           </p>
         </div>

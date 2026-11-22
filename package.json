@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node tests/cadastro-usuario.test.ts && node tests/cadastro-ui.test.ts",
+    "test": "node tests/cadastro-usuario.test.ts && node tests/cadastro-ui.test.ts && node tests/sessao.test.ts && node tests/login.test.ts && node tests/prazo.test.ts && node tests/projetos.test.ts && node tests/tarefas.test.ts && node tests/api-cliente.test.ts && node tests/limite-tentativas.test.ts && node tests/resumo.test.ts && node tests/filtros.test.ts && node tests/perfil.test.ts",
     "contract:emit": "prisma contract emit"
   },
   "dependencies": {
@@ -16,7 +16,8 @@
     "@prisma/orm-postgres": "^8.0.0-rc.20",
     "argon2": "^0.45.1",
     "dotenv": "^18.0.4",
-    "next": "16.3.6",
+    "jose": "^6.2.18",
+    "next": "^16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "zod": "^4.6.7"
@@ -27,9 +28,15 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.6",
-    "prisma": "^8.0.0-rc.28",
+    "eslint-config-next": "^16.4.6",
+    "prisma": "^8.0.0-rc.20",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "allowScripts": {
+    "argon2@0.45.1": true,
+    "esbuild@0.28.2": true,
+    "unrs-resolver@1.12.2": true,
+    "workerd@1.20261002.1": true
   }
 }
