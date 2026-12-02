@@ -6,7 +6,7 @@ import { chamarApi } from '../../src/api-cliente';
 import { trocarSenhaSchema } from '../../src/validations/usuario';
 
 const classesInput =
-  'min-h-11 w-full rounded-xl border border-[#dfe5dc] bg-white px-4 text-sm outline-none transition focus:border-[#83a953] focus:ring-4 focus:ring-[#83a953]/15';
+  'min-h-11 w-full rounded-xl border border-default bg-surface-input px-4 text-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15';
 
 export default function SenhaForm() {
   const router = useRouter();
@@ -60,7 +60,7 @@ export default function SenhaForm() {
   return (
     <form className="space-y-4" noValidate onSubmit={enviar}>
       <div>
-        <label className="mb-1.5 block text-sm font-semibold text-[#26342c]" htmlFor="senha-atual">
+        <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor="senha-atual">
           Senha atual
         </label>
         <input
@@ -74,7 +74,7 @@ export default function SenhaForm() {
         />
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-semibold text-[#26342c]" htmlFor="nova-senha">
+        <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor="nova-senha">
           Nova senha
         </label>
         <input
@@ -86,10 +86,10 @@ export default function SenhaForm() {
           type="password"
           value={campos.novaSenha}
         />
-        <p className="mt-1.5 text-xs text-[#89938c]">Mínimo de 8 caracteres.</p>
+        <p className="mt-1.5 text-xs text-muted">Mínimo de 8 caracteres.</p>
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-semibold text-[#26342c]" htmlFor="confirmacao">
+        <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor="confirmacao">
           Confirmar nova senha
         </label>
         <input
@@ -104,18 +104,18 @@ export default function SenhaForm() {
       </div>
 
       {erro && (
-        <p className="rounded-xl border border-[#f0d4d0] bg-[#fff5f3] px-4 py-3 text-sm text-[#963e35]" role="alert">
+        <p className="rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm text-danger" role="alert">
           {erro}
         </p>
       )}
       {sucesso && (
-        <p className="rounded-xl border border-[#d5e6c2] bg-[#f3f9ec] px-4 py-3 text-sm text-[#466526]" role="status">
+        <p className="rounded-xl border border-success-border bg-success-surface px-4 py-3 text-sm text-success" role="status">
           Senha alterada. Os outros dispositivos foram desconectados.
         </p>
       )}
 
       <button
-        className="rounded-xl bg-[#17231e] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2c4035] disabled:cursor-wait disabled:bg-[#66736b]"
+        className="rounded-xl bg-action px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-action-hover disabled:cursor-wait disabled:bg-disabled"
         disabled={enviando}
         type="submit"
       >

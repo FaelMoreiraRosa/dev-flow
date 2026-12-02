@@ -6,7 +6,7 @@ import { loginSchema } from '../../src/validations/usuario';
 import { enviarLoginUsuario } from '../../src/usuarios/api';
 
 const classesInput =
-  'min-h-12 w-full rounded-xl border bg-white px-4 text-sm text-[#17231e] outline-none transition placeholder:text-[#a0aaa2] focus:border-[#83a953] focus:ring-4 focus:ring-[#83a953]/15';
+  'min-h-12 w-full rounded-xl border bg-surface-input px-4 text-sm text-primary outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15';
 
 export default function LoginForm() {
   const router = useRouter();
@@ -48,12 +48,12 @@ export default function LoginForm() {
   return (
     <form className="space-y-5" noValidate onSubmit={enviarFormulario}>
       <div>
-        <label className="mb-2 block text-sm font-semibold text-[#26342c]" htmlFor="email">
+        <label className="mb-2 block text-sm font-semibold text-primary" htmlFor="email">
           Email
         </label>
         <input
           autoComplete="email"
-          className={`${classesInput} border-[#dfe5dc]`}
+          className={`${classesInput} border-default`}
           disabled={enviando}
           id="email"
           name="email"
@@ -66,12 +66,12 @@ export default function LoginForm() {
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-semibold text-[#26342c]" htmlFor="senha">
+        <label className="mb-2 block text-sm font-semibold text-primary" htmlFor="senha">
           Senha
         </label>
         <input
           autoComplete="current-password"
-          className={`${classesInput} border-[#dfe5dc]`}
+          className={`${classesInput} border-default`}
           disabled={enviando}
           id="senha"
           name="senha"
@@ -83,13 +83,13 @@ export default function LoginForm() {
       </div>
 
       {erro && (
-        <p className="rounded-xl border border-[#f0d4d0] bg-[#fff5f3] px-4 py-3 text-sm leading-5 text-[#963e35]" role="alert">
+        <p className="rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm leading-5 text-danger" role="alert">
           {erro}
         </p>
       )}
 
       <button
-        className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-[#17231e] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#17231e]/10 transition hover:bg-[#2c4035] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#638b32] disabled:cursor-wait disabled:bg-[#66736b]"
+        className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-action px-5 py-3 text-sm font-semibold text-white shadow-md shadow-black/10 transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus disabled:cursor-wait disabled:bg-disabled"
         disabled={enviando}
         type="submit"
       >

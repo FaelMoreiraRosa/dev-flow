@@ -84,13 +84,13 @@ export default function CadastroForm() {
   return (
     <form className="space-y-5" noValidate onSubmit={enviarFormulario}>
       <div>
-        <label className="mb-2 block text-sm font-semibold text-[#26342c]" htmlFor="nome">
+        <label className="mb-2 block text-sm font-semibold text-primary" htmlFor="nome">
           Nome completo
         </label>
         <input
           autoComplete="name"
-          className={`min-h-12 w-full rounded-xl border bg-white px-4 text-sm text-[#17231e] outline-none transition placeholder:text-[#a0aaa2] focus:border-[#83a953] focus:ring-4 focus:ring-[#83a953]/15 ${
-            errosCampos.nome ? 'border-[#c45d53]' : 'border-[#dfe5dc]'
+          className={`min-h-12 w-full rounded-xl border bg-surface-input px-4 text-sm text-primary outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15 ${
+            errosCampos.nome ? 'border-danger' : 'border-default'
           }`}
           disabled={enviando}
           id="nome"
@@ -102,17 +102,17 @@ export default function CadastroForm() {
           required
           value={campos.nome}
         />
-        {errosCampos.nome && <p className="mt-1.5 text-xs text-[#a8433a]" id="nome-erro">{errosCampos.nome}</p>}
+        {errosCampos.nome && <p className="mt-1.5 text-xs text-danger" id="nome-erro">{errosCampos.nome}</p>}
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-semibold text-[#26342c]" htmlFor="email">
+        <label className="mb-2 block text-sm font-semibold text-primary" htmlFor="email">
           Email
         </label>
         <input
           autoComplete="email"
-          className={`min-h-12 w-full rounded-xl border bg-white px-4 text-sm text-[#17231e] outline-none transition placeholder:text-[#a0aaa2] focus:border-[#83a953] focus:ring-4 focus:ring-[#83a953]/15 ${
-            errosCampos.email ? 'border-[#c45d53]' : 'border-[#dfe5dc]'
+          className={`min-h-12 w-full rounded-xl border bg-surface-input px-4 text-sm text-primary outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15 ${
+            errosCampos.email ? 'border-danger' : 'border-default'
           }`}
           disabled={enviando}
           id="email"
@@ -125,17 +125,17 @@ export default function CadastroForm() {
           type="email"
           value={campos.email}
         />
-        {errosCampos.email && <p className="mt-1.5 text-xs text-[#a8433a]" id="email-erro">{errosCampos.email}</p>}
+        {errosCampos.email && <p className="mt-1.5 text-xs text-danger" id="email-erro">{errosCampos.email}</p>}
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-semibold text-[#26342c]" htmlFor="senha">
+        <label className="mb-2 block text-sm font-semibold text-primary" htmlFor="senha">
           Senha
         </label>
         <input
           autoComplete="new-password"
-          className={`min-h-12 w-full rounded-xl border bg-white px-4 text-sm text-[#17231e] outline-none transition placeholder:text-[#a0aaa2] focus:border-[#83a953] focus:ring-4 focus:ring-[#83a953]/15 ${
-            errosCampos.senha ? 'border-[#c45d53]' : 'border-[#dfe5dc]'
+          className={`min-h-12 w-full rounded-xl border bg-surface-input px-4 text-sm text-primary outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15 ${
+            errosCampos.senha ? 'border-danger' : 'border-default'
           }`}
           disabled={enviando}
           id="senha"
@@ -148,23 +148,23 @@ export default function CadastroForm() {
           type="password"
           value={campos.senha}
         />
-        {errosCampos.senha && <p className="mt-1.5 text-xs text-[#a8433a]" id="senha-erro">{errosCampos.senha}</p>}
-        <p className="mt-1.5 text-xs text-[#89938c]" id="senha-ajuda">Use entre 8 e 128 caracteres.</p>
+        {errosCampos.senha && <p className="mt-1.5 text-xs text-danger" id="senha-erro">{errosCampos.senha}</p>}
+        <p className="mt-1.5 text-xs text-muted" id="senha-ajuda">Use entre 8 e 128 caracteres.</p>
       </div>
 
       {mensagem?.tipo === 'erro' && (
-        <p className="rounded-xl border border-[#f0d4d0] bg-[#fff5f3] px-4 py-3 text-sm leading-5 text-[#963e35]" role="alert">
+        <p className="rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm leading-5 text-danger" role="alert">
           {mensagem.texto}
         </p>
       )}
       {mensagem?.tipo === 'sucesso' && (
-        <p className="rounded-xl border border-[#d7e8be] bg-[#f4faeb] px-4 py-3 text-sm leading-5 text-[#466526]" role="status" aria-live="polite">
+        <p className="rounded-xl border border-success-border bg-success-surface px-4 py-3 text-sm leading-5 text-success" role="status" aria-live="polite">
           {mensagem.texto}
         </p>
       )}
 
       <button
-        className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-[#17231e] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#17231e]/10 transition hover:bg-[#2c4035] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#638b32] disabled:cursor-wait disabled:bg-[#66736b]"
+        className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-action px-5 py-3 text-sm font-semibold text-white shadow-md shadow-black/10 transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus disabled:cursor-wait disabled:bg-disabled"
         disabled={enviando}
         type="submit"
       >
@@ -174,7 +174,7 @@ export default function CadastroForm() {
         {enviando ? 'Criando sua conta…' : 'Criar minha conta'}
       </button>
 
-      <p className="text-center text-xs leading-5 text-[#89938c]">
+      <p className="text-center text-xs leading-5 text-muted">
         Seus dados são usados para criar sua conta no DevFlow. A senha nunca aparece na resposta do cadastro.
       </p>
     </form>

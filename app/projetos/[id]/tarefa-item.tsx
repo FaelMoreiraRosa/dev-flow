@@ -9,10 +9,10 @@ import { ROTULOS_STATUS, STATUS_TAREFA, type StatusTarefa } from '../../../src/v
 import TarefaForm from './tarefa-form';
 
 const coresStatus: Record<StatusTarefa, string> = {
-  pendente: 'bg-[#eef1ec] text-[#53615a]',
-  em_andamento: 'bg-[#e6f0fb] text-[#2c5a8c]',
-  concluida: 'bg-[#e4f4d2] text-[#466526]',
-  atrasada: 'bg-[#fbe6e3] text-[#963e35]',
+  pendente: 'bg-surface-muted text-secondary',
+  em_andamento: 'bg-info-surface text-info',
+  concluida: 'bg-success-surface text-success',
+  atrasada: 'bg-danger-surface text-danger',
 };
 
 export default function TarefaItem({
@@ -64,7 +64,7 @@ export default function TarefaItem({
 
   if (editando) {
     return (
-      <li className="rounded-2xl border border-[#e6eae2] bg-white p-5 shadow-sm">
+      <li className="rounded-2xl border border-default bg-surface p-5 shadow-sm">
         <TarefaForm
           aoConcluir={() => setEditando(false)}
           prazoProjeto={prazoProjeto}
@@ -76,15 +76,15 @@ export default function TarefaItem({
   }
 
   return (
-    <li className="rounded-2xl border border-[#e6eae2] bg-white p-5 shadow-sm">
+    <li className="rounded-2xl border border-default bg-surface p-5 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-semibold tracking-tight">{tarefa.nome}</h3>
-          {tarefa.descricao && <p className="mt-1 text-sm text-[#5a675f]">{tarefa.descricao}</p>}
-          <p className="mt-2 flex flex-wrap items-center gap-2 text-xs font-medium text-[#68756d]">
+          {tarefa.descricao && <p className="mt-1 text-sm text-secondary">{tarefa.descricao}</p>}
+          <p className="mt-2 flex flex-wrap items-center gap-2 text-xs font-medium text-secondary">
             {tarefa.prazo ? `Prazo: ${formatarData(tarefa.prazo)}` : 'Sem prazo'}
             {vencida && (
-              <span className="rounded-full bg-[#fbe6e3] px-2.5 py-0.5 font-semibold text-[#963e35]">Vencida</span>
+              <span className="rounded-full bg-danger-surface px-2.5 py-0.5 font-semibold text-danger">Vencida</span>
             )}
           </p>
         </div>
@@ -98,7 +98,7 @@ export default function TarefaItem({
           Status da tarefa {tarefa.nome}
         </label>
         <select
-          className="rounded-lg border border-[#dfe5dc] bg-white px-3 py-1.5 text-sm"
+          className="rounded-lg border border-default bg-surface-input px-3 py-1.5 text-sm"
           disabled={ocupado}
           id={`status-${tarefa.id}`}
           onChange={(e) => mudarStatus(e.target.value)}
@@ -111,7 +111,7 @@ export default function TarefaItem({
           ))}
         </select>
         <button
-          className="text-sm font-semibold text-[#17231e] underline underline-offset-4 disabled:opacity-60"
+          className="text-sm font-semibold text-primary underline underline-offset-4 disabled:opacity-60"
           disabled={ocupado}
           onClick={() => setEditando(true)}
           type="button"
@@ -119,7 +119,7 @@ export default function TarefaItem({
           Editar
         </button>
         <button
-          className="text-sm font-semibold text-[#963e35] underline underline-offset-4 disabled:opacity-60"
+          className="text-sm font-semibold text-danger underline underline-offset-4 disabled:opacity-60"
           disabled={ocupado}
           onClick={excluir}
           type="button"
@@ -129,7 +129,7 @@ export default function TarefaItem({
       </div>
 
       {erro && (
-        <p className="mt-3 rounded-xl border border-[#f0d4d0] bg-[#fff5f3] px-4 py-3 text-sm text-[#963e35]" role="alert">
+        <p className="mt-3 rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm text-danger" role="alert">
           {erro}
         </p>
       )}

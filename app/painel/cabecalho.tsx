@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import SairBotao from './sair-botao';
+import AlternadorTema from '../componentes/alternador-tema';
 
 export default function Cabecalho({ nome }: { nome: string }) {
   return (
@@ -7,9 +8,10 @@ export default function Cabecalho({ nome }: { nome: string }) {
       <Link className="text-xl font-semibold tracking-tight" href="/painel">
         devflow
       </Link>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3 sm:gap-4">
+        <AlternadorTema />
         <Link
-          className="text-sm font-medium text-[#53615a] underline-offset-4 transition hover:text-[#17231e] hover:underline"
+          className="text-sm font-medium text-secondary underline-offset-4 transition hover:text-primary hover:underline"
           href="/perfil"
         >
           {nome}
