@@ -5,9 +5,9 @@ import { useRouter } from 'next/navigation';
 import { chamarApi } from '../../src/api-cliente';
 import type { ProjetoDados } from '../../src/projetos/projetos';
 import { projetoSchema } from '../../src/validations/projeto';
+import { useIdioma } from '../componentes/provedor-idioma';
 
-const classesInput =
-  'w-full rounded-xl border border-default bg-surface-input px-4 text-sm text-primary outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15';
+const classesInput = 'field-control';
 
 // Serve para criar (sem "projeto") e para editar (com "projeto").
 export default function ProjetoForm({
@@ -17,6 +17,7 @@ export default function ProjetoForm({
   projeto?: ProjetoDados;
   aoConcluir?: () => void;
 }) {
+  const { t } = useIdioma();
   const router = useRouter();
   const [campos, setCampos] = useState({
     nome: projeto?.nome ?? '',
@@ -69,21 +70,21 @@ export default function ProjetoForm({
     <form className="space-y-4" noValidate onSubmit={enviar}>
       <div>
         <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor={`nome-${projeto?.id ?? 'novo'}`}>
-          Nome
+          {t('Nome')}
         </label>
         <input
-          className={`${classesInput} min-h-11`}
+          className={classesInput}
           disabled={enviando}
           id={`nome-${projeto?.id ?? 'novo'}`}
           onChange={(e) => atualizar('nome', e.target.value)}
-          placeholder="Ex.: Portfólio v2"
+          placeholder={t('Ex.: Portfólio v2')}
           value={campos.nome}
         />
       </div>
 
       <div>
         <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor={`descricao-${projeto?.id ?? 'novo'}`}>
-          Descrição <span className="font-normal text-muted">(opcional)</span>
+          {t('Descrição')} <span className="font-normal text-muted">{t('(opcional)')}</span>
         </label>
         <textarea
           className={`${classesInput} min-h-24 py-3`}
@@ -96,10 +97,10 @@ export default function ProjetoForm({
 
       <div>
         <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor={`prazo-${projeto?.id ?? 'novo'}`}>
-          Prazo <span className="font-normal text-muted">(opcional)</span>
+          {t('Prazo')} <span className="font-normal text-muted">{t('(opcional)')}</span>
         </label>
         <input
-          className={`${classesInput} min-h-11 sm:max-w-56`}
+          className={`${classesInput} sm:max-w-56`}
           disabled={enviando}
           id={`prazo-${projeto?.id ?? 'novo'}`}
           onChange={(e) => atualizar('prazo', e.target.value)}
@@ -110,26 +111,26 @@ export default function ProjetoForm({
 
       {erro && (
         <p className="rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm text-danger" role="alert">
-          {erro}
+          {t(erro)}
         </p>
       )}
 
       <div className="flex gap-3">
         <button
-          className="rounded-xl bg-action px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-action-hover disabled:cursor-wait disabled:bg-disabled"
+          className="button-primary"
           disabled={enviando}
           type="submit"
         >
-          {enviando ? 'Salvando…' : projeto ? 'Salvar alterações' : 'Criar projeto'}
+          {enviando ? t('Salvando…') : projeto ? t('Salvar alterações') : t('Criar projeto')}
         </button>
         {projeto && (
           <button
-            className="rounded-xl border border-default px-5 py-2.5 text-sm font-semibold transition hover:bg-surface-muted"
+            className="button-secondary"
             disabled={enviando}
             onClick={aoConcluir}
             type="button"
           >
-            Cancelar
+            {t('Cancelar')}
           </button>
         )}
       </div>

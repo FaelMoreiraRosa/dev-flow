@@ -5,10 +5,10 @@ import { useRouter } from 'next/navigation';
 import { chamarApi } from '../../../src/api-cliente';
 import type { TarefaDados } from '../../../src/tarefas/tarefas';
 import { ROTULOS_STATUS, STATUS_TAREFA, tarefaSchema } from '../../../src/validations/tarefa';
-import { formatarData } from '../../../src/validations/prazo';
+import { useIdioma } from '../../componentes/provedor-idioma';
+import { formatarDataIdioma } from '../../../src/i18n';
 
-const classesInput =
-  'w-full rounded-xl border border-default bg-surface-input px-4 text-sm text-primary outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15 disabled:bg-surface-muted disabled:text-muted';
+const classesInput = 'field-control';
 
 // Serve para criar (sem "tarefa") e para editar (com "tarefa").
 export default function TarefaForm({
@@ -22,6 +22,7 @@ export default function TarefaForm({
   tarefa?: TarefaDados;
   aoConcluir?: () => void;
 }) {
+  const { idioma, t } = useIdioma();
   const router = useRouter();
   const sufixo = tarefa?.id ?? 'nova';
   const [campos, setCampos] = useState({
@@ -73,21 +74,21 @@ export default function TarefaForm({
     <form className="space-y-4" noValidate onSubmit={enviar}>
       <div>
         <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor={`tarefa-nome-${sufixo}`}>
-          Nome da tarefa
+          {t('Nome da tarefa')}
         </label>
         <input
           className={`${classesInput} min-h-11`}
           disabled={enviando}
           id={`tarefa-nome-${sufixo}`}
           onChange={(e) => atualizar('nome', e.target.value)}
-          placeholder="Ex.: Revisar página inicial"
+          placeholder={t('Ex.: Revisar página inicial')}
           value={campos.nome}
         />
       </div>
 
       <div>
         <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor={`tarefa-descricao-${sufixo}`}>
-          Descrição <span className="font-normal text-muted">(opcional)</span>
+          {t('Descrição')} <span className="font-normal text-muted">{t('(opcional)')}</span>
         </label>
         <textarea
           className={`${classesInput} min-h-20 py-3`}
@@ -101,7 +102,7 @@ export default function TarefaForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor={`tarefa-prazo-${sufixo}`}>
-            Prazo <span className="font-normal text-muted">(opcional)</span>
+            {t('Prazo')} <span className="font-normal text-muted">{t('(opcional)')}</span>
           </label>
           <input
             className={`${classesInput} min-h-11`}
@@ -114,14 +115,14 @@ export default function TarefaForm({
           />
           <p className="mt-1.5 text-xs text-muted">
             {prazoProjeto
-              ? `Até ${formatarData(prazoProjeto)}, o prazo do projeto.`
-              : 'Defina um prazo no projeto para usar prazos nas tarefas.'}
+              ? t('Até {data}, o prazo do projeto.').replace('{data}', formatarDataIdioma(prazoProjeto, idioma))
+              : t('Defina um prazo no projeto para usar prazos nas tarefas.')}
           </p>
         </div>
 
         <div>
           <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor={`tarefa-status-${sufixo}`}>
-            Status
+          {t('Status')}
           </label>
           <select
             className={`${classesInput} min-h-11`}
@@ -141,26 +142,26 @@ export default function TarefaForm({
 
       {erro && (
         <p className="rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm text-danger" role="alert">
-          {erro}
+          {t(erro)}
         </p>
       )}
 
       <div className="flex gap-3">
         <button
-          className="rounded-xl bg-action px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-action-hover disabled:cursor-wait disabled:bg-disabled"
+          className="button-primary"
           disabled={enviando}
           type="submit"
         >
-          {enviando ? 'Salvando…' : tarefa ? 'Salvar tarefa' : 'Adicionar tarefa'}
+          {enviando ? t('Salvando…') : tarefa ? t('Salvar tarefa') : t('Adicionar tarefa')}
         </button>
         {tarefa && (
           <button
-            className="rounded-xl border border-default px-5 py-2.5 text-sm font-semibold transition hover:bg-surface-muted"
+            className="button-secondary"
             disabled={enviando}
             onClick={aoConcluir}
             type="button"
           >
-            Cancelar
+            {t('Cancelar')}
           </button>
         )}
       </div>

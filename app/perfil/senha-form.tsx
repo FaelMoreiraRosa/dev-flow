@@ -4,11 +4,12 @@ import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { chamarApi } from '../../src/api-cliente';
 import { trocarSenhaSchema } from '../../src/validations/usuario';
+import { useIdioma } from '../componentes/provedor-idioma';
 
-const classesInput =
-  'min-h-11 w-full rounded-xl border border-default bg-surface-input px-4 text-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15';
+const classesInput = 'field-control';
 
 export default function SenhaForm() {
+  const { t } = useIdioma();
   const router = useRouter();
   const vazio = { senhaAtual: '', novaSenha: '', confirmacao: '' };
   const [campos, setCampos] = useState(vazio);
@@ -61,7 +62,7 @@ export default function SenhaForm() {
     <form className="space-y-4" noValidate onSubmit={enviar}>
       <div>
         <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor="senha-atual">
-          Senha atual
+          {t('Senha atual')}
         </label>
         <input
           autoComplete="current-password"
@@ -75,7 +76,7 @@ export default function SenhaForm() {
       </div>
       <div>
         <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor="nova-senha">
-          Nova senha
+          {t('Nova senha')}
         </label>
         <input
           autoComplete="new-password"
@@ -86,11 +87,11 @@ export default function SenhaForm() {
           type="password"
           value={campos.novaSenha}
         />
-        <p className="mt-1.5 text-xs text-muted">Mínimo de 8 caracteres.</p>
+        <p className="mt-1.5 text-xs text-muted">{t('Mínimo de 8 caracteres.')}</p>
       </div>
       <div>
         <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor="confirmacao">
-          Confirmar nova senha
+          {t('Confirmar nova senha')}
         </label>
         <input
           autoComplete="new-password"
@@ -105,21 +106,21 @@ export default function SenhaForm() {
 
       {erro && (
         <p className="rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm text-danger" role="alert">
-          {erro}
+          {t(erro)}
         </p>
       )}
       {sucesso && (
         <p className="rounded-xl border border-success-border bg-success-surface px-4 py-3 text-sm text-success" role="status">
-          Senha alterada. Os outros dispositivos foram desconectados.
+          {t('Senha alterada. Os outros dispositivos foram desconectados.')}
         </p>
       )}
 
       <button
-        className="rounded-xl bg-action px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-action-hover disabled:cursor-wait disabled:bg-disabled"
+        className="button-primary"
         disabled={enviando}
         type="submit"
       >
-        {enviando ? 'Salvando…' : 'Trocar senha'}
+        {enviando ? t('Salvando…') : t('Trocar senha')}
       </button>
     </form>
   );

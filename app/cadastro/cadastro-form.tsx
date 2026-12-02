@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { criarUsuarioSchema } from '../../src/validations/usuario';
 import { enviarCadastroUsuario } from '../../src/usuarios/api';
+import { useIdioma } from '../componentes/provedor-idioma';
 
 type CamposCadastro = {
   nome: string;
@@ -21,6 +22,7 @@ const mensagensValidacao: Record<CampoCadastro, string> = {
 };
 
 export default function CadastroForm() {
+  const { t } = useIdioma();
   const [campos, setCampos] = useState<CamposCadastro>(camposVazios);
   const [errosCampos, setErrosCampos] = useState<Partial<Record<CampoCadastro, string>>>({});
   const [mensagem, setMensagem] = useState<{ tipo: 'sucesso' | 'erro'; texto: string } | null>(null);
@@ -85,11 +87,11 @@ export default function CadastroForm() {
     <form className="space-y-5" noValidate onSubmit={enviarFormulario}>
       <div>
         <label className="mb-2 block text-sm font-semibold text-primary" htmlFor="nome">
-          Nome completo
+          {t('Nome completo')}
         </label>
         <input
           autoComplete="name"
-          className={`min-h-12 w-full rounded-xl border bg-surface-input px-4 text-sm text-primary outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15 ${
+          className={`field-control ${
             errosCampos.nome ? 'border-danger' : 'border-default'
           }`}
           disabled={enviando}
@@ -98,20 +100,20 @@ export default function CadastroForm() {
           onChange={(evento) => atualizarCampo('nome', evento.target.value)}
           aria-describedby={errosCampos.nome ? 'nome-erro' : undefined}
           aria-invalid={Boolean(errosCampos.nome)}
-          placeholder="Ex.: Alex Morgan"
+          placeholder={t('Ex.: Alex Morgan')}
           required
           value={campos.nome}
         />
-        {errosCampos.nome && <p className="mt-1.5 text-xs text-danger" id="nome-erro">{errosCampos.nome}</p>}
+        {errosCampos.nome && <p className="mt-1.5 text-xs text-danger" id="nome-erro">{t(errosCampos.nome)}</p>}
       </div>
 
       <div>
         <label className="mb-2 block text-sm font-semibold text-primary" htmlFor="email">
-          Email
+          {t('Email')}
         </label>
         <input
           autoComplete="email"
-          className={`min-h-12 w-full rounded-xl border bg-surface-input px-4 text-sm text-primary outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15 ${
+          className={`field-control ${
             errosCampos.email ? 'border-danger' : 'border-default'
           }`}
           disabled={enviando}
@@ -120,21 +122,21 @@ export default function CadastroForm() {
           onChange={(evento) => atualizarCampo('email', evento.target.value)}
           aria-describedby={errosCampos.email ? 'email-erro' : undefined}
           aria-invalid={Boolean(errosCampos.email)}
-          placeholder="voce@exemplo.com"
+          placeholder={t('voce@exemplo.com')}
           required
           type="email"
           value={campos.email}
         />
-        {errosCampos.email && <p className="mt-1.5 text-xs text-danger" id="email-erro">{errosCampos.email}</p>}
+        {errosCampos.email && <p className="mt-1.5 text-xs text-danger" id="email-erro">{t(errosCampos.email)}</p>}
       </div>
 
       <div>
         <label className="mb-2 block text-sm font-semibold text-primary" htmlFor="senha">
-          Senha
+          {t('Senha')}
         </label>
         <input
           autoComplete="new-password"
-          className={`min-h-12 w-full rounded-xl border bg-surface-input px-4 text-sm text-primary outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15 ${
+          className={`field-control ${
             errosCampos.senha ? 'border-danger' : 'border-default'
           }`}
           disabled={enviando}
@@ -143,39 +145,39 @@ export default function CadastroForm() {
           onChange={(evento) => atualizarCampo('senha', evento.target.value)}
           aria-describedby={errosCampos.senha ? 'senha-erro senha-ajuda' : 'senha-ajuda'}
           aria-invalid={Boolean(errosCampos.senha)}
-          placeholder="Pelo menos 8 caracteres"
+          placeholder={t('Pelo menos 8 caracteres')}
           required
           type="password"
           value={campos.senha}
         />
-        {errosCampos.senha && <p className="mt-1.5 text-xs text-danger" id="senha-erro">{errosCampos.senha}</p>}
-        <p className="mt-1.5 text-xs text-muted" id="senha-ajuda">Use entre 8 e 128 caracteres.</p>
+        {errosCampos.senha && <p className="mt-1.5 text-xs text-danger" id="senha-erro">{t(errosCampos.senha)}</p>}
+        <p className="mt-1.5 text-xs text-muted" id="senha-ajuda">{t('Use entre 8 e 128 caracteres.')}</p>
       </div>
 
       {mensagem?.tipo === 'erro' && (
         <p className="rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm leading-5 text-danger" role="alert">
-          {mensagem.texto}
+          {t(mensagem.texto)}
         </p>
       )}
       {mensagem?.tipo === 'sucesso' && (
         <p className="rounded-xl border border-success-border bg-success-surface px-4 py-3 text-sm leading-5 text-success" role="status" aria-live="polite">
-          {mensagem.texto}
+          {t(mensagem.texto)}
         </p>
       )}
 
       <button
-        className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-action px-5 py-3 text-sm font-semibold text-white shadow-md shadow-black/10 transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus disabled:cursor-wait disabled:bg-disabled"
+        className="button-primary w-full"
         disabled={enviando}
         type="submit"
       >
         {enviando && (
           <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-white/35 border-t-white" />
         )}
-        {enviando ? 'Criando sua conta…' : 'Criar minha conta'}
+        {enviando ? t('Criando sua conta…') : t('Criar minha conta')}
       </button>
 
       <p className="text-center text-xs leading-5 text-muted">
-        Seus dados são usados para criar sua conta no DevFlow. A senha nunca aparece na resposta do cadastro.
+        {t('Seus dados são usados para criar sua conta no DevFlow. A senha nunca aparece na resposta do cadastro.')}
       </p>
     </form>
   );
