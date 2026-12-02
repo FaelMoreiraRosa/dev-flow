@@ -20,7 +20,7 @@ export default function SairBotao() {
 
   return (
     <button
-      className="rounded-full border border-[#dce4d6] bg-white px-4 py-2 text-sm font-semibold text-[#17231e] transition hover:bg-[#eef3e8] disabled:cursor-wait disabled:opacity-60"
+      className="rounded-full border border-default bg-surface px-4 py-2 text-sm font-semibold text-primary transition hover:bg-surface-muted disabled:cursor-wait disabled:opacity-60"
       disabled={saindo}
       onClick={sair}
       type="button"

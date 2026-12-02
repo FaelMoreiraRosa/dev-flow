@@ -43,12 +43,12 @@ export default function PerfilForm({ nomeAtual }: { nomeAtual: string }) {
   return (
     <form className="space-y-4" noValidate onSubmit={enviar}>
       <div>
-        <label className="mb-1.5 block text-sm font-semibold text-[#26342c]" htmlFor="perfil-nome">
+        <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor="perfil-nome">
           Nome
         </label>
         <input
           autoComplete="name"
-          className="min-h-11 w-full rounded-xl border border-[#dfe5dc] bg-white px-4 text-sm outline-none transition focus:border-[#83a953] focus:ring-4 focus:ring-[#83a953]/15"
+          className="min-h-11 w-full rounded-xl border border-default bg-surface-input px-4 text-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15"
           disabled={enviando}
           id="perfil-nome"
           onChange={(e) => {
@@ -60,18 +60,18 @@ export default function PerfilForm({ nomeAtual }: { nomeAtual: string }) {
       </div>
 
       {erro && (
-        <p className="rounded-xl border border-[#f0d4d0] bg-[#fff5f3] px-4 py-3 text-sm text-[#963e35]" role="alert">
+        <p className="rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm text-danger" role="alert">
           {erro}
         </p>
       )}
       {sucesso && (
-        <p className="rounded-xl border border-[#d5e6c2] bg-[#f3f9ec] px-4 py-3 text-sm text-[#466526]" role="status">
+        <p className="rounded-xl border border-success-border bg-success-surface px-4 py-3 text-sm text-success" role="status">
           Nome atualizado.
         </p>
       )}
 
       <button
-        className="rounded-xl bg-[#17231e] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2c4035] disabled:cursor-wait disabled:bg-[#66736b]"
+        className="rounded-xl bg-action px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-action-hover disabled:cursor-wait disabled:bg-disabled"
         disabled={enviando}
         type="submit"
       >

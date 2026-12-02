@@ -24,13 +24,13 @@ export default async function PainelPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#f5f7f1] text-[#17231e]">
+    <main className="min-h-screen bg-page text-primary">
       <Cabecalho nome={usuario.nome} />
 
       <section className="mx-auto w-full max-w-5xl px-5 pb-16 pt-6 sm:px-8">
         <h1 className="text-3xl font-semibold tracking-[-0.04em]">Seus projetos</h1>
 
-        <details className="mt-6 rounded-2xl border border-[#e6eae2] bg-white p-5 shadow-sm">
+        <details className="mt-6 rounded-2xl border border-default bg-surface p-5 shadow-sm">
           <summary className="cursor-pointer text-sm font-semibold">+ Novo projeto</summary>
           <div className="mt-5">
             <ProjetoForm />
@@ -38,7 +38,7 @@ export default async function PainelPage() {
         </details>
 
         {projetos.length === 0 ? (
-          <p className="mt-10 text-[#5a675f]">
+          <p className="mt-10 text-secondary">
             Você ainda não tem projetos. Crie o primeiro acima.
           </p>
         ) : (
@@ -46,14 +46,14 @@ export default async function PainelPage() {
             {projetos.map((projeto) => (
               <li key={projeto.id}>
                 <Link
-                  className="block h-full rounded-2xl border border-[#e6eae2] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#c9d6bd]"
+                  className="block h-full rounded-2xl border border-default bg-surface p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-strong"
                   href={`/projetos/${projeto.id}`}
                 >
                   <h2 className="text-lg font-semibold tracking-tight">{projeto.nome}</h2>
                   {projeto.descricao && (
-                    <p className="mt-2 line-clamp-2 text-sm text-[#5a675f]">{projeto.descricao}</p>
+                    <p className="mt-2 line-clamp-2 text-sm text-secondary">{projeto.descricao}</p>
                   )}
-                  <p className="mt-4 text-xs font-medium text-[#68756d]">
+                  <p className="mt-4 text-xs font-medium text-secondary">
                     {projeto.prazo ? `Prazo: ${formatarData(projeto.prazo)}` : 'Sem prazo'}
                   </p>
                   <div className="mt-4">

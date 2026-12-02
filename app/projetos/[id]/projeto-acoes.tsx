@@ -35,7 +35,7 @@ export default function ProjetoAcoes({ projeto }: { projeto: ProjetoDados }) {
 
   if (editando) {
     return (
-      <div className="mt-6 rounded-2xl border border-[#e6eae2] bg-white p-5 shadow-sm">
+      <div className="mt-6 rounded-2xl border border-default bg-surface p-5 shadow-sm">
         <ProjetoForm aoConcluir={() => setEditando(false)} projeto={projeto} />
       </div>
     );
@@ -45,14 +45,14 @@ export default function ProjetoAcoes({ projeto }: { projeto: ProjetoDados }) {
     <div className="mt-5">
       <div className="flex gap-3">
         <button
-          className="rounded-full border border-[#dce4d6] bg-white px-4 py-2 text-sm font-semibold transition hover:bg-[#eef3e8]"
+          className="rounded-full border border-default bg-surface px-4 py-2 text-sm font-semibold transition hover:bg-surface-muted"
           onClick={() => setEditando(true)}
           type="button"
         >
           Editar projeto
         </button>
         <button
-          className="rounded-full border border-[#f0d4d0] bg-white px-4 py-2 text-sm font-semibold text-[#963e35] transition hover:bg-[#fff5f3] disabled:cursor-wait disabled:opacity-60"
+          className="rounded-full border border-danger bg-surface px-4 py-2 text-sm font-semibold text-danger transition hover:bg-danger-surface disabled:cursor-wait disabled:opacity-60"
           disabled={excluindo}
           onClick={excluir}
           type="button"
@@ -61,7 +61,7 @@ export default function ProjetoAcoes({ projeto }: { projeto: ProjetoDados }) {
         </button>
       </div>
       {erro && (
-        <p className="mt-3 rounded-xl border border-[#f0d4d0] bg-[#fff5f3] px-4 py-3 text-sm text-[#963e35]" role="alert">
+        <p className="mt-3 rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm text-danger" role="alert">
           {erro}
         </p>
       )}

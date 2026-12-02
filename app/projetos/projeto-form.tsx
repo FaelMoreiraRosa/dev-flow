@@ -7,7 +7,7 @@ import type { ProjetoDados } from '../../src/projetos/projetos';
 import { projetoSchema } from '../../src/validations/projeto';
 
 const classesInput =
-  'w-full rounded-xl border border-[#dfe5dc] bg-white px-4 text-sm text-[#17231e] outline-none transition placeholder:text-[#a0aaa2] focus:border-[#83a953] focus:ring-4 focus:ring-[#83a953]/15';
+  'w-full rounded-xl border border-default bg-surface-input px-4 text-sm text-primary outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15';
 
 // Serve para criar (sem "projeto") e para editar (com "projeto").
 export default function ProjetoForm({
@@ -68,7 +68,7 @@ export default function ProjetoForm({
   return (
     <form className="space-y-4" noValidate onSubmit={enviar}>
       <div>
-        <label className="mb-1.5 block text-sm font-semibold text-[#26342c]" htmlFor={`nome-${projeto?.id ?? 'novo'}`}>
+        <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor={`nome-${projeto?.id ?? 'novo'}`}>
           Nome
         </label>
         <input
@@ -82,8 +82,8 @@ export default function ProjetoForm({
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-semibold text-[#26342c]" htmlFor={`descricao-${projeto?.id ?? 'novo'}`}>
-          Descrição <span className="font-normal text-[#89938c]">(opcional)</span>
+        <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor={`descricao-${projeto?.id ?? 'novo'}`}>
+          Descrição <span className="font-normal text-muted">(opcional)</span>
         </label>
         <textarea
           className={`${classesInput} min-h-24 py-3`}
@@ -95,8 +95,8 @@ export default function ProjetoForm({
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-semibold text-[#26342c]" htmlFor={`prazo-${projeto?.id ?? 'novo'}`}>
-          Prazo <span className="font-normal text-[#89938c]">(opcional)</span>
+        <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor={`prazo-${projeto?.id ?? 'novo'}`}>
+          Prazo <span className="font-normal text-muted">(opcional)</span>
         </label>
         <input
           className={`${classesInput} min-h-11 sm:max-w-56`}
@@ -109,14 +109,14 @@ export default function ProjetoForm({
       </div>
 
       {erro && (
-        <p className="rounded-xl border border-[#f0d4d0] bg-[#fff5f3] px-4 py-3 text-sm text-[#963e35]" role="alert">
+        <p className="rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm text-danger" role="alert">
           {erro}
         </p>
       )}
 
       <div className="flex gap-3">
         <button
-          className="rounded-xl bg-[#17231e] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2c4035] disabled:cursor-wait disabled:bg-[#66736b]"
+          className="rounded-xl bg-action px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-action-hover disabled:cursor-wait disabled:bg-disabled"
           disabled={enviando}
           type="submit"
         >
@@ -124,7 +124,7 @@ export default function ProjetoForm({
         </button>
         {projeto && (
           <button
-            className="rounded-xl border border-[#dce4d6] px-5 py-2.5 text-sm font-semibold transition hover:bg-[#eef3e8]"
+            className="rounded-xl border border-default px-5 py-2.5 text-sm font-semibold transition hover:bg-surface-muted"
             disabled={enviando}
             onClick={aoConcluir}
             type="button"
