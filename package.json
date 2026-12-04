@@ -12,8 +12,8 @@
     "contract:emit": "prisma contract emit"
   },
   "dependencies": {
-    "@prisma/orm-family-sql": "8.0.0-rc.20",
-    "@prisma/orm-postgres": "^8.0.0-rc.20",
+    "@prisma/orm-family-sql": "8.0.0-rc.25",
+    "@prisma/orm-postgres": "8.0.0-rc.25",
     "argon2": "^0.45.1",
     "dotenv": "^18.0.4",
     "jose": "^6.2.18",
@@ -29,7 +29,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "^16.4.6",
-    "prisma": "^8.0.0-rc.20",
+    "prisma": "8.0.0-rc.36",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
