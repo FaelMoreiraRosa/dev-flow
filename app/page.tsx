@@ -1,25 +1,12 @@
 import Link from 'next/link';
 import AlternadorTema from './componentes/alternador-tema';
 import SeletorIdioma from './componentes/seletor-idioma';
+import MarcaDevFlow from './componentes/marca-devflow';
 import { traduzir, type Idioma } from '../src/i18n';
 import { obterIdioma } from '../src/idioma-servidor';
 
 function Marca({ idioma }: { idioma: Idioma }) {
-  return (
-    <Link
-      aria-label={traduzir('DevFlow, página inicial', idioma)}
-      className="inline-flex items-center gap-3 font-semibold tracking-tight text-primary"
-      href="/"
-    >
-      <span className="grid size-10 grid-cols-2 gap-1 rounded-2xl bg-brand-mark p-2.5">
-        <span className="rounded-sm bg-brand-ink" />
-        <span className="rounded-sm bg-brand-ink/45" />
-        <span className="rounded-sm bg-brand-ink/45" />
-        <span className="rounded-sm bg-brand-ink" />
-      </span>
-      <span className="text-xl">devflow</span>
-    </Link>
-  );
+  return <MarcaDevFlow href="/" label={traduzir('DevFlow, página inicial', idioma)} />;
 }
 
 function PainelProjeto({ idioma }: { idioma: Idioma }) {

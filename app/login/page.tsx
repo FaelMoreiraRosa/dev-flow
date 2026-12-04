@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import MarcaDevFlow from '../componentes/marca-devflow';
 import { obterUsuarioLogado } from '../../src/sessao/usuario-logado';
 import LoginForm from './login-form';
 import AlternadorTema from '../componentes/alternador-tema';
@@ -22,10 +23,7 @@ export default async function LoginPage() {
       </div>
       <section className="relative hidden overflow-hidden bg-inverse px-10 py-12 text-white lg:flex lg:flex-col lg:justify-between xl:px-16">
         <div aria-hidden="true" className="absolute -bottom-40 -right-24 size-[34rem] rounded-full border border-white/[0.08]" />
-        <Link aria-label={t('DevFlow, página inicial')} className="relative inline-flex w-fit items-center gap-3 font-semibold tracking-tight" href="/">
-          <span className="grid size-10 grid-cols-2 gap-1 rounded-2xl bg-brand-mark p-2.5"><span className="rounded-sm bg-brand-ink" /><span className="rounded-sm bg-brand-ink/45" /><span className="rounded-sm bg-brand-ink/45" /><span className="rounded-sm bg-brand-ink" /></span>
-          <span className="text-xl">devflow</span>
-        </Link>
+        <MarcaDevFlow href="/" label={t('DevFlow, página inicial')} className="relative" />
         <div className="relative max-w-lg py-16">
           <p className="eyebrow !text-brand-bright">{t('Um espaço para avançar')}</p>
           <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.045em] xl:text-5xl">{t('Seu trabalho, com mais clareza.')}</h2>

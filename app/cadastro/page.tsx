@@ -2,22 +2,9 @@ import Link from 'next/link';
 import CadastroForm from './cadastro-form';
 import AlternadorTema from '../componentes/alternador-tema';
 import SeletorIdioma from '../componentes/seletor-idioma';
+import MarcaDevFlow from '../componentes/marca-devflow';
 import { traduzir } from '../../src/i18n';
 import { obterIdioma } from '../../src/idioma-servidor';
-
-function Marca({ t }: { t: (texto: string) => string }) {
-  return (
-    <Link aria-label={t('DevFlow, página inicial')} className="inline-flex items-center gap-3" href="/">
-      <span className="grid size-10 grid-cols-2 gap-1 rounded-2xl bg-brand-mark p-2.5">
-        <span className="rounded-sm bg-brand-ink" />
-        <span className="rounded-sm bg-brand-ink/45" />
-        <span className="rounded-sm bg-brand-ink/45" />
-        <span className="rounded-sm bg-brand-ink" />
-      </span>
-      <span className="text-xl font-semibold tracking-tight text-white">devflow</span>
-    </Link>
-  );
-}
 
 export default async function CadastroPage() {
   const idioma = await obterIdioma();
@@ -31,7 +18,7 @@ export default async function CadastroPage() {
       <section className="relative isolate flex min-h-[24rem] flex-col overflow-hidden bg-inverse px-6 py-7 text-white sm:px-10 lg:min-h-screen lg:px-14 lg:py-10 xl:px-20">
         <div aria-hidden="true" className="absolute -right-32 top-1/4 -z-10 size-[28rem] rounded-full border border-white/[0.08]" />
         <div aria-hidden="true" className="absolute -right-16 top-[30%] -z-10 size-[20rem] rounded-full border border-white/[0.08]" />
-        <Marca t={t} />
+        <MarcaDevFlow href="/" label={t('DevFlow, página inicial')} invertida />
 
         <div className="my-auto max-w-xl py-16 lg:py-24">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-bright">
