@@ -4,11 +4,12 @@ import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { loginSchema } from '../../src/validations/usuario';
 import { enviarLoginUsuario } from '../../src/usuarios/api';
+import { useIdioma } from '../componentes/provedor-idioma';
 
-const classesInput =
-  'min-h-12 w-full rounded-xl border bg-surface-input px-4 text-sm text-primary outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15';
+const classesInput = 'field-control';
 
 export default function LoginForm() {
+  const { t } = useIdioma();
   const router = useRouter();
   const [campos, setCampos] = useState({ email: '', senha: '' });
   const [erro, setErro] = useState<string | null>(null);
@@ -49,7 +50,7 @@ export default function LoginForm() {
     <form className="space-y-5" noValidate onSubmit={enviarFormulario}>
       <div>
         <label className="mb-2 block text-sm font-semibold text-primary" htmlFor="email">
-          Email
+          {t('Email')}
         </label>
         <input
           autoComplete="email"
@@ -58,7 +59,7 @@ export default function LoginForm() {
           id="email"
           name="email"
           onChange={(evento) => setCampos((atuais) => ({ ...atuais, email: evento.target.value }))}
-          placeholder="voce@exemplo.com"
+          placeholder={t('voce@exemplo.com')}
           required
           type="email"
           value={campos.email}
@@ -67,7 +68,7 @@ export default function LoginForm() {
 
       <div>
         <label className="mb-2 block text-sm font-semibold text-primary" htmlFor="senha">
-          Senha
+          {t('Senha')}
         </label>
         <input
           autoComplete="current-password"
@@ -84,16 +85,16 @@ export default function LoginForm() {
 
       {erro && (
         <p className="rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm leading-5 text-danger" role="alert">
-          {erro}
+          {t(erro)}
         </p>
       )}
 
       <button
-        className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-action px-5 py-3 text-sm font-semibold text-white shadow-md shadow-black/10 transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus disabled:cursor-wait disabled:bg-disabled"
+        className="button-primary w-full"
         disabled={enviando}
         type="submit"
       >
-        {enviando ? 'Entrando…' : 'Entrar'}
+        {enviando ? t('Entrando…') : t('Entrar')}
       </button>
     </form>
   );

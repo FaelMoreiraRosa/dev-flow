@@ -1,9 +1,11 @@
 import type { ResumoProjeto } from '../../src/tarefas/resumo';
+import { traduzir, type Idioma } from '../../src/i18n';
 
 // Barra de progresso do projeto: tarefas concluídas / total. Componente simples, sem estado.
-export default function BarraProgresso({ resumo }: { resumo: ResumoProjeto }) {
+export default function BarraProgresso({ resumo, idioma }: { resumo: ResumoProjeto; idioma: Idioma }) {
+  const t = (texto: string) => traduzir(texto, idioma);
   if (resumo.total === 0) {
-    return <p className="text-xs text-muted">Sem tarefas ainda</p>;
+    return <p className="text-xs text-muted">{t('Sem tarefas ainda')}</p>;
   }
 
   const porcentagem = Math.round((resumo.concluidas / resumo.total) * 100);
@@ -12,12 +14,12 @@ export default function BarraProgresso({ resumo }: { resumo: ResumoProjeto }) {
     <div>
       <div className="flex items-center justify-between gap-3 text-xs">
         <span className="font-medium text-secondary">
-          {resumo.concluidas} de {resumo.total} {resumo.total === 1 ? 'tarefa concluída' : 'tarefas concluídas'}
+          {resumo.concluidas} {t('de')} {resumo.total} {t(resumo.total === 1 ? 'tarefa concluída' : 'tarefas concluídas')}
         </span>
         <span className="font-semibold text-primary">{porcentagem}%</span>
       </div>
       <div
-        aria-label="Progresso do projeto"
+        aria-label={t('Progresso do projeto')}
         aria-valuemax={100}
         aria-valuemin={0}
         aria-valuenow={porcentagem}
@@ -28,7 +30,7 @@ export default function BarraProgresso({ resumo }: { resumo: ResumoProjeto }) {
       </div>
       {resumo.vencidas > 0 && (
         <p className="mt-2 text-xs font-semibold text-danger">
-          {resumo.vencidas} {resumo.vencidas === 1 ? 'tarefa vencida' : 'tarefas vencidas'}
+          {resumo.vencidas} {t(resumo.vencidas === 1 ? 'tarefa vencida' : 'tarefas vencidas')}
         </p>
       )}
     </div>
