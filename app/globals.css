@@ -1,88 +1,88 @@
 @import "tailwindcss";
 
-:root,
-:root[data-theme="light"] {
-  color-scheme: light;
-  --page: #f4f6f1;
-  --surface: #ffffff;
-  --surface-raised: #fbfcfa;
-  --surface-muted: #edf1e9;
-  --surface-input: #ffffff;
-  --text-primary: #1c2922;
-  --text-secondary: #536159;
-  --text-muted: #657269;
-  --border-default: #e0e6dd;
-  --border-strong: #cbd5c7;
-  --brand: #5d753d;
-  --brand-hover: #526c34;
-  --brand-soft: #eaf0e2;
-  --brand-mark: #dce9c8;
-  --brand-ink: #26352a;
-  --inverse: #17231e;
-  --brand-bright: #8ba65f;
-  --brand-bright-soft: #e4efcf;
-  --action: #24352b;
-  --action-hover: #344b3b;
-  --focus: #789451;
-  --danger: #a3473e;
-  --danger-surface: #fbefed;
-  --danger-border: #f0d5d1;
-  --success: #466b3b;
-  --success-surface: #eff6e9;
-  --success-border: #d5e6c2;
-  --info: #315f84;
-  --info-surface: #eaf1f7;
-  --info-border: #d5e3ee;
-  --progress-track: #e6ebe1;
-  --disabled: #66736b;
-  --brand-glow: #dcebc7;
-  --sidebar: #202e25;
-  --sidebar-text: #dce7dc;
-  --sidebar-muted: #9baa9c;
-  --sidebar-active: #34483a;
-  --shadow-color: 36 53 43;
+/* Tema padrão escuro, com a paleta índigo/roxa da landing aplicada ao app. */
+:root {
+  color-scheme: dark;
+  --page: #080a17;
+  --surface: #10152a;
+  --surface-raised: #151b34;
+  --surface-muted: #1c2340;
+  --surface-input: #0d1224;
+  --text-primary: #f3f4fb;
+  --text-secondary: #a7aec8;
+  --text-muted: #858eaa;
+  --border-default: rgba(158, 169, 220, 0.16);
+  --border-strong: rgba(180, 188, 235, 0.28);
+  --brand: #a497ff;
+  --brand-hover: #b7acff;
+  --brand-soft: #211d43;
+  --brand-mark: #9382ff;
+  --brand-ink: #0d1020;
+  --inverse: #11162b;
+  --brand-bright: #a89aff;
+  --brand-bright-soft: #d5ceff;
+  --action: #7864ef;
+  --action-hover: #8977ff;
+  --focus: #b1a5ff;
+  --danger: #ff9d9d;
+  --danger-surface: #321d2a;
+  --danger-border: #67313d;
+  --success: #77d7bd;
+  --success-surface: #122c31;
+  --success-border: #24505a;
+  --info: #82caff;
+  --info-surface: #12253d;
+  --info-border: #274a74;
+  --progress-track: #252c49;
+  --disabled: #68718f;
+  --brand-glow: #28215e;
+  --sidebar: #0a1020;
+  --sidebar-text: #e2e6f5;
+  --sidebar-muted: #8791b0;
+  --sidebar-active: #1b2340;
+  --shadow-color: 0 0 0;
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --page: #111a15;
-  --surface: #19241d;
-  --surface-raised: #202d25;
-  --surface-muted: #25332a;
-  --surface-input: #1b2820;
-  --text-primary: #edf3ec;
-  --text-secondary: #bac7bc;
-  --text-muted: #91a095;
-  --border-default: #304037;
-  --border-strong: #45564a;
-  --brand: #b1c995;
-  --brand-hover: #c4d9a9;
-  --brand-soft: #2c3b2d;
-  --brand-mark: #c7dda9;
-  --brand-ink: #1b281f;
-  --inverse: #17231e;
-  --brand-bright: #c7dda9;
-  --brand-bright-soft: #dcebc7;
-  --action: #506a40;
-  --action-hover: #607c4e;
-  --focus: #c0d99f;
-  --danger: #f0aaa1;
-  --danger-surface: #3a2523;
-  --danger-border: #633b36;
-  --success: #b8d59d;
-  --success-surface: #263a29;
-  --success-border: #405b42;
-  --info: #a8c9e5;
-  --info-surface: #223342;
-  --info-border: #3a566c;
-  --progress-track: #344238;
-  --disabled: #66766b;
-  --brand-glow: #30432d;
-  --sidebar: #0d1510;
-  --sidebar-text: #dce7dc;
-  --sidebar-muted: #9baa9c;
-  --sidebar-active: #27392c;
-  --shadow-color: 0 0 0;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f6f5fb;
+  --surface: #ffffff;
+  --surface-raised: #fcfbff;
+  --surface-muted: #f0eef8;
+  --surface-input: #ffffff;
+  --text-primary: #19172a;
+  --text-secondary: #5f5c74;
+  --text-muted: #77748a;
+  --border-default: #e7e4f1;
+  --border-strong: #d3cfea;
+  --brand: #674be8;
+  --brand-hover: #543acb;
+  --brand-soft: #eeeaff;
+  --brand-mark: #ded7ff;
+  --brand-ink: #25194b;
+  --inverse: #161324;
+  --brand-bright: #765ce8;
+  --brand-bright-soft: #ded7ff;
+  --action: #6345df;
+  --action-hover: #5238c6;
+  --focus: #8b78ef;
+  --danger: #a34755;
+  --danger-surface: #fbefef;
+  --danger-border: #f0d5da;
+  --success: #2e806a;
+  --success-surface: #e8f6f1;
+  --success-border: #caeadf;
+  --info: #365e9e;
+  --info-surface: #edf3fc;
+  --info-border: #dce7f8;
+  --progress-track: #ebe9f3;
+  --disabled: #77748a;
+  --brand-glow: #ddd6ff;
+  --sidebar: #211b38;
+  --sidebar-text: #f0eef9;
+  --sidebar-muted: #b4afca;
+  --sidebar-active: #393052;
+  --shadow-color: 59 45 101;
 }
 
 @theme inline {
@@ -123,7 +123,7 @@
   --color-sidebar-text: var(--sidebar-text);
   --color-sidebar-muted: var(--sidebar-muted);
   --color-sidebar-active: var(--sidebar-active);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "SFMono-Regular", Consolas, monospace;
 }
 
@@ -138,14 +138,25 @@ body {
   color: var(--text-primary);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   transition: background-color 160ms ease, color 160ms ease;
+  background-image:
+    radial-gradient(ellipse at 82% 0%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 36rem),
+    radial-gradient(ellipse at 0% 46%, color-mix(in srgb, var(--info) 6%, transparent), transparent 38rem);
+  background-attachment: fixed;
+}
+
+main.min-h-screen.bg-page:not(.landing-page) {
+  background-image:
+    radial-gradient(ellipse at 86% 0%, color-mix(in srgb, var(--brand) 8%, transparent), transparent 34rem),
+    linear-gradient(180deg, color-mix(in srgb, var(--page) 92%, transparent), var(--page) 44rem);
+  background-attachment: fixed;
 }
 
 @layer components {
   .surface-panel {
     border: 1px solid var(--border-default);
     border-radius: 1rem;
-    background: var(--surface);
-    box-shadow: 0 1px 2px rgb(var(--shadow-color) / 0.025);
+    background: linear-gradient(145deg, var(--surface-raised), var(--surface));
+    box-shadow: 0 12px 40px rgb(var(--shadow-color) / 0.16);
   }
 
   .eyebrow {
@@ -165,16 +176,19 @@ body {
     gap: 0.5rem;
     border: 0;
     border-radius: 0.75rem;
-    background: var(--action);
+    background: linear-gradient(135deg, var(--action), color-mix(in srgb, var(--action) 72%, var(--brand) 28%));
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--action) 26%, transparent);
     padding: 0.625rem 1rem;
     color: white;
     font-size: 0.875rem;
     font-weight: 600;
-    transition: background-color 160ms ease, opacity 160ms ease;
+    transition: transform 160ms ease, background-color 160ms ease, opacity 160ms ease, box-shadow 160ms ease;
   }
 
   .button-primary:hover {
-    background: var(--action-hover);
+    background: linear-gradient(135deg, var(--action-hover), var(--brand));
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--action) 34%, transparent);
+    transform: translateY(-1px);
   }
 
   .button-primary:focus-visible,
@@ -202,7 +216,7 @@ body {
     color: var(--text-primary);
     font-size: 0.875rem;
     font-weight: 600;
-    transition: border-color 160ms ease, background-color 160ms ease;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
   }
 
   .button-secondary:hover {
@@ -214,7 +228,7 @@ body {
     min-height: 2.75rem;
     width: 100%;
     border: 1px solid var(--border-default);
-    border-radius: 0.75rem;
+    border-radius: 0.85rem;
     background: var(--surface-input);
     padding: 0 1rem;
     color: var(--text-primary);

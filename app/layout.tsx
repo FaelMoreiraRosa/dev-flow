@@ -24,12 +24,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             __html: `(() => {
               try {
                 const temaSalvo = localStorage.getItem("devflow-theme");
-                const tema = temaSalvo === "dark" ? "dark" : "light";
+                const tema = temaSalvo === "light" ? "light" : "dark";
                 document.documentElement.dataset.theme = tema;
                 document.documentElement.style.colorScheme = tema;
               } catch {
-                document.documentElement.dataset.theme = "light";
-                document.documentElement.style.colorScheme = "light";
+                document.documentElement.dataset.theme = "dark";
+                document.documentElement.style.colorScheme = "dark";
               }
             })();`,
           }}

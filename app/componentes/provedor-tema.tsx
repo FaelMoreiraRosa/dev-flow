@@ -49,7 +49,7 @@ export default function ProvedorTema({ children }: { children: ReactNode }) {
   const tema = useSyncExternalStore<Tema>(
     assinarMudancasTema,
     temaAplicado,
-    (): Tema => "light",
+    (): Tema => "dark",
   );
 
   const alternarTema = useCallback(() => {
