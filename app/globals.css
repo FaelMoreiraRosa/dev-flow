@@ -647,3 +647,9 @@ main.min-h-screen.bg-page:not(.landing-page) {
 :root[data-theme="light"] .app-internal-header {
   border-color: rgba(74, 60, 130, 0.12);
 }
+
+
+/* Cartões de autenticação usam o mesmo contorno discreto dos painéis do app. */
+:root[data-theme="dark"] .auth-card-surface {
+  border-color: rgba(158, 169, 220, 0.12);
+}

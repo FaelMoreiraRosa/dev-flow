@@ -134,8 +134,14 @@ export default async function Home() {
           <h1 className="landing-title mt-7">{t('Tire seus projetos da cabeça.')} <span>{t('E coloque em fluxo.')}</span></h1>
           <p className="landing-lead mt-6 max-w-xl text-base leading-7 text-secondary sm:text-lg sm:leading-8">{t('Um lugar simples para organizar projetos, acompanhar tarefas e manter o foco no que vem a seguir.')}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link className="landing-button landing-button-primary" href="/cadastro">{t('Começar agora')}<span aria-hidden="true">↗</span></Link>
-            <Link className="landing-button landing-button-quiet" href="/login">{t('Entrar')}</Link>
+            {primeiroNome ? (
+              <Link className="landing-button landing-button-primary" href="/painel">{t('Abrir painel')}<span aria-hidden="true">↗</span></Link>
+            ) : (
+              <>
+                <Link className="landing-button landing-button-primary" href="/cadastro">{t('Começar agora')}<span aria-hidden="true">↗</span></Link>
+                <Link className="landing-button landing-button-quiet" href="/login">{t('Entrar')}</Link>
+              </>
+            )}
           </div>
           <div className="landing-proof mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-default pt-6 text-sm text-secondary">
             <span><i aria-hidden="true">✓</i>{t('Projetos em um só lugar')}</span>
@@ -184,7 +190,7 @@ export default async function Home() {
       <section className="landing-cta-wrap mx-auto w-full max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
         <div className="landing-cta-panel">
           <div><p className="landing-section-kicker">{t('Organize seu próximo passo.')}</p><h2>{t('Tire seus projetos da cabeça.')}</h2></div>
-          <Link className="landing-button landing-button-primary" href="/cadastro">{t('Começar agora')}<span aria-hidden="true">↗</span></Link>
+          <Link className="landing-button landing-button-primary" href={primeiroNome ? '/painel' : '/cadastro'}>{t(primeiroNome ? 'Abrir painel' : 'Começar agora')}<span aria-hidden="true">↗</span></Link>
         </div>
       </section>
 

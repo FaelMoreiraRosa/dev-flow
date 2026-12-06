@@ -54,7 +54,7 @@ export default async function CadastroPage() {
           >
             <span aria-hidden="true">←</span> {t('Voltar ao início')}
           </Link>
-          <div className="rounded-[2rem] border border-default bg-surface p-6 shadow-xl shadow-black/5 sm:p-9">
+          <div className="auth-card-surface rounded-[2rem] border border-default bg-surface p-6 shadow-xl shadow-black/5 sm:p-9">
             <div className="mb-8">
               <p className="eyebrow text-brand">{t('Comece por você')}</p>
               <h2 className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-primary">
