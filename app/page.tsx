@@ -153,8 +153,10 @@ export default async function Home() {
           <div className="landing-visual-glow" aria-hidden="true" />
           <div className="landing-visual-caption"><span className="landing-caption-mark" />{t('Prévia ilustrativa do espaço de trabalho')}</div>
           <PainelProjeto idioma={idioma} />
-          <div className="landing-float-card landing-float-top" aria-hidden="true"><span className="landing-float-icon">↗</span><span>{t('No caminho certo')}</span></div>
-          <div className="landing-float-card landing-float-bottom" aria-hidden="true"><span className="landing-float-bars"><i /><i /><i /></span><span>{t('Progresso')} <b>25%</b></span></div>
+          <div className="landing-visual-metrics" aria-hidden="true">
+            <div className="landing-float-card"><span className="landing-float-icon">↗</span><span>{t('No caminho certo')}</span></div>
+            <div className="landing-float-card"><span className="landing-float-bars"><i /><i /><i /></span><span>{t('Progresso')} <b>25%</b></span></div>
+          </div>
         </div>
       </section>
 
