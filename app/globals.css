@@ -448,9 +448,9 @@ main.min-h-screen.bg-page:not(.landing-page) {
 .landing-progress-label strong { color: #c2bcf7; font-size: 0.66rem; }
 .landing-progress-track { height: 0.32rem; overflow: hidden; border-radius: 9999px; background: rgba(151, 163, 209, 0.16); }
 .landing-progress-track span { display: block; width: 25%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7565e9, #a898ff 78%, #80b9ff); box-shadow: 0 0 16px rgba(151, 132, 255, 0.55); }
-.landing-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; margin-top: 1.25rem; }
+.landing-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; margin: 1.25rem -0.4rem 0; }
 .landing-column { min-width: 0; border: 1px solid rgba(160, 171, 220, 0.1); border-radius: 0.75rem; background: rgba(7, 11, 25, 0.42); padding: 0.55rem; }
-.landing-column-heading { display: flex; align-items: center; gap: 0.32rem; margin-bottom: 0.55rem; color: #9ca6c4; font-size: 0.59rem; font-weight: 650; white-space: nowrap; }
+.landing-column-heading { display: flex; align-items: center; gap: 0.32rem; margin-bottom: 0.55rem; padding-inline: 0.12rem; color: #9ca6c4; font-size: 0.59rem; font-weight: 650; white-space: nowrap; }
 .landing-column-heading i { width: 0.37rem; height: 0.37rem; flex: 0 0 auto; border-radius: 50%; background: #a29ab9; }
 .landing-column-heading i.doing { background: #a28bff; box-shadow: 0 0 9px rgba(162, 139, 255, 0.45); }
 .landing-column-heading i.done { background: #62cba8; }
