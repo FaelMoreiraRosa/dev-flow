@@ -128,7 +128,7 @@ export default async function Home() {
         </div>
       </header>
 
-      <section id="visao" className="landing-hero mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-20 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10 lg:px-12 lg:pb-28 lg:pt-24">
+      <section id="visao" className="landing-hero mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-20 xl:grid-cols-[0.85fr_1.15fr] lg:gap-8 xl:gap-10 lg:px-12 lg:pb-28 lg:pt-24">
         <div className="landing-copy">
           <div className="landing-eyebrow"><span className="landing-eyebrow-dot" />{t('Menos dispersão, mais progresso')}</div>
           <h1 className="landing-title mt-7">{t('Tire seus projetos da cabeça.')} <span>{t('E coloque em fluxo.')}</span></h1>
@@ -149,7 +149,7 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="landing-visual relative mx-auto w-full max-w-[48rem] lg:pl-3">
+        <div className="landing-visual relative mx-auto w-full max-w-[48rem] lg:max-w-[54rem] lg:pl-3 xl:max-w-[48rem]">
           <div className="landing-visual-glow" aria-hidden="true" />
           <div className="landing-visual-caption"><span className="landing-caption-mark" />{t('Prévia ilustrativa do espaço de trabalho')}</div>
           <PainelProjeto idioma={idioma} />
