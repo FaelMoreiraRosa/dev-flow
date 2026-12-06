@@ -637,3 +637,13 @@ main.min-h-screen.bg-page:not(.landing-page) {
 :root[data-theme="dark"] .kanban-view-switch {
   border-color: rgba(158, 169, 220, 0.12);
 }
+
+
+/* O cabeçalho interno usa o mesmo contorno sutil da navegação da home. */
+.app-internal-header {
+  border-color: rgba(169, 178, 224, 0.1);
+  backdrop-filter: blur(18px);
+}
+:root[data-theme="light"] .app-internal-header {
+  border-color: rgba(74, 60, 130, 0.12);
+}
