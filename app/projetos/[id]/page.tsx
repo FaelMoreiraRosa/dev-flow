@@ -84,7 +84,7 @@ export default async function ProjetoPage({ params, searchParams }: PageProps<'/
           </div>
 
           {todasAsTarefas.length > 0 && (
-            <div className="mt-6 rounded-2xl border border-default bg-surface px-4 py-3 sm:px-5">
+            <div className="task-filter-shell mt-6 rounded-2xl border border-default bg-surface px-4 py-3 sm:px-5">
               <FiltrosTarefas filtros={filtros} projetoId={projeto.id} />
             </div>
           )}

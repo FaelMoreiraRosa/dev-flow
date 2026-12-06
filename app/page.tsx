@@ -2,7 +2,8 @@ import Link from 'next/link';
 import SeletorIdioma from './componentes/seletor-idioma';
 import AlternadorTema from './componentes/alternador-tema';
 import MarcaDevFlow from './componentes/marca-devflow';
-import { traduzir, type Idioma } from '../src/i18n';
+import { interpolar, traduzir, type Idioma } from '../src/i18n';
+import { obterUsuarioLogado } from '../src/sessao/usuario-logado';
 import { obterIdioma } from '../src/idioma-servidor';
 
 function Marca({ idioma }: { idioma: Idioma }) {
@@ -95,6 +96,13 @@ function IconeRecurso({ tipo }: { tipo: 'projeto' | 'tarefas' | 'progresso' }) {
 
 export default async function Home() {
   const idioma = await obterIdioma();
+  let usuario: Awaited<ReturnType<typeof obterUsuarioLogado>> = null;
+  try {
+    usuario = await obterUsuarioLogado();
+  } catch {
+    // A página inicial continua pública mesmo se o banco estiver indisponível.
+  }
+  const primeiroNome = usuario?.nome.trim().split(/\s+/)[0] ?? null;
   const t = (texto: string) => traduzir(texto, idioma);
 
   return (
@@ -107,10 +115,15 @@ export default async function Home() {
           <Marca idioma={idioma} />
           <nav aria-label={t('Navegação principal')} className="landing-nav flex items-center gap-3 sm:gap-5 lg:gap-7">
             <a className="hidden text-sm font-medium text-secondary transition hover:text-primary sm:inline" href="#visao">{t('Visão geral')}</a>
-            <Link className="text-sm font-medium text-secondary transition hover:text-primary" href="/login">{t('Entrar')}</Link>
+            {primeiroNome ? (
+              <>
+                <span className="text-xs font-medium text-secondary sm:text-sm">{interpolar(t('Bem-vindo, {nome}.'), { nome: primeiroNome })}</span>
+                <Link className="landing-button landing-button-small" href="/painel">{t('Abrir painel')}<span aria-hidden="true">↗</span></Link>
+              </>
+            ) : <Link className="text-sm font-medium text-secondary transition hover:text-primary" href="/login">{t('Entrar')}</Link>}
             <SeletorIdioma />
             <AlternadorTema className="landing-theme-toggle" />
-            <Link className="landing-button landing-button-small" href="/cadastro">{t('Criar conta')}<span aria-hidden="true">↗</span></Link>
+            {!primeiroNome && <Link className="landing-button landing-button-small" href="/cadastro">{t('Criar conta')}<span aria-hidden="true">↗</span></Link>}
           </nav>
         </div>
       </header>

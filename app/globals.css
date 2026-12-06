@@ -629,3 +629,11 @@ main.min-h-screen.bg-page:not(.landing-page) {
   .landing-nav .landing-theme-toggle { width: 2.15rem; height: 2.15rem; }
   .landing-nav .landing-theme-toggle svg { width: 1rem; height: 1rem; }
 }
+
+
+/* Mantém os contornos dos controles discretos no tema escuro, como os cards do Kanban. */
+:root[data-theme="dark"] .task-filter-shell,
+:root[data-theme="dark"] .kanban-toolbar,
+:root[data-theme="dark"] .kanban-view-switch {
+  border-color: rgba(158, 169, 220, 0.12);
+}

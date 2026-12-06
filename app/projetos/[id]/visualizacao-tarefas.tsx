@@ -32,7 +32,7 @@ export default function VisualizacaoTarefas({
 
   return (
     <div className="mt-5">
-      <div className="flex flex-col gap-3 rounded-2xl border border-default bg-surface p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+      <div className="kanban-toolbar flex flex-col gap-3 rounded-2xl border border-default bg-surface p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
         <label className="relative block min-w-0 flex-1 sm:max-w-sm">
           <span className="sr-only">{t('Buscar tarefa por nome ou descrição')}</span>
           <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted">⌕</span>
@@ -45,7 +45,7 @@ export default function VisualizacaoTarefas({
           />
         </label>
 
-        <div aria-label={t('Visualização das tarefas')} className="inline-flex w-full rounded-xl border border-default bg-page p-1 sm:w-auto" role="group">
+        <div aria-label={t('Visualização das tarefas')} className="kanban-view-switch inline-flex w-full rounded-xl border border-default bg-page p-1 sm:w-auto" role="group">
           <button
             aria-pressed={visualizacao === 'quadro'}
             className={`min-h-9 flex-1 rounded-lg px-3 text-sm font-semibold transition sm:flex-none ${visualizacao === 'quadro' ? 'bg-surface text-primary shadow-sm' : 'text-secondary hover:text-primary'}`}
