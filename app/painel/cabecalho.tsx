@@ -11,7 +11,7 @@ export default async function Cabecalho({ nome }: { nome: string }) {
   const t = (texto: string) => traduzir(texto, idioma);
   return (
     <header className="app-internal-header border-b bg-surface/85">
-      <div className="mx-auto flex min-h-[4.5rem] w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+      <div className="app-internal-header-content mx-auto flex min-h-[4.5rem] w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         <div className="flex min-w-0 items-center gap-8">
           <MarcaDevFlow href="/" label={t('DevFlow, página inicial')} compacta />
           <nav aria-label={t('Navegação principal')} className="hidden items-center gap-1 sm:flex">

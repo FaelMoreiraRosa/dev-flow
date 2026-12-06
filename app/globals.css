@@ -361,6 +361,8 @@ main.min-h-screen.bg-page:not(.landing-page) {
 .landing-header-inner { min-height: 5.25rem; }
 .landing-page .field-control { border-color: rgba(169, 178, 224, 0.2); background-color: rgba(17, 22, 43, 0.8); color: var(--text-primary); }
 .landing-page .field-control:focus { border-color: var(--brand); }
+:root[data-theme="light"] .landing-page .field-control { border-color: rgba(94, 79, 157, 0.2); background-color: rgba(255, 255, 255, 0.86); color: #19172a; }
+:root[data-theme="light"] .landing-page .field-control:focus { border-color: var(--brand); }
 .landing-nav { min-width: 0; }
 
 .landing-button {
@@ -493,13 +495,18 @@ main.min-h-screen.bg-page:not(.landing-page) {
 .landing-footer .text-muted { color: #7883a3; }
 
 @media (max-width: 700px) {
-  .landing-header-inner { min-height: 4.7rem; }
-  .landing-nav { gap: 0.5rem; }
+  .landing-header-inner { min-height: 0; flex-wrap: wrap; row-gap: 0.5rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .landing-nav { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+  .landing-nav > a[href="#visao"] { display: none; }
   .landing-nav .field-control { width: 5.2rem; padding-left: 1.8rem; font-size: 0.66rem; }
   .landing-nav .landing-button-small { min-height: 2.45rem; padding: 0.5rem 0.65rem; font-size: 0.7rem; }
+  .landing-hero { gap: 2.5rem; padding-top: 2rem; }
+  .landing-title { max-width: 14ch; font-size: clamp(2.55rem, 9vw, 3.65rem); line-height: 1.02; }
   .landing-visual { padding: 0.8rem 0 1rem; }
+  .landing-visual-caption { margin-left: 0.1rem; font-size: 0.58rem; letter-spacing: 0.1em; }
   .landing-product-content { padding: 0.9rem; }
   .landing-windowbar { min-height: 2.4rem; }
+  .landing-board { grid-template-columns: repeat(4, minmax(7rem, 1fr)); overflow-x: auto; gap: 0.35rem; padding-bottom: 0.35rem; }
   .landing-column { padding: 0.4rem; }
   .landing-column-heading { gap: 0.22rem; font-size: 0.5rem; }
   .landing-task-card { min-height: 4.7rem; padding: 0.4rem; }
@@ -509,8 +516,8 @@ main.min-h-screen.bg-page:not(.landing-page) {
 }
 
 @media (max-width: 390px) {
-  .landing-title { font-size: 2.7rem; }
-  .landing-board { grid-template-columns: repeat(4, minmax(7.5rem, 1fr)); overflow-x: auto; gap: 0.3rem; padding-bottom: 0.25rem; }
+  .landing-title { font-size: 2.5rem; }
+  .landing-board { grid-template-columns: repeat(4, minmax(7.5rem, 1fr)); gap: 0.3rem; padding-bottom: 0.25rem; }
   .landing-column-heading { font-size: 0.45rem; }
   .landing-task-card p { font-size: 0.49rem; }
 }
@@ -652,4 +659,10 @@ main.min-h-screen.bg-page:not(.landing-page) {
 /* Cartões de autenticação usam o mesmo contorno discreto dos painéis do app. */
 :root[data-theme="dark"] .auth-card-surface {
   border-color: rgba(158, 169, 220, 0.12);
+}
+
+
+@media (max-width: 639px) {
+  .app-internal-header > .app-internal-header-content { min-height: 0; flex-wrap: wrap; row-gap: 0.5rem; padding-top: 0.65rem; padding-bottom: 0.65rem; }
+  .app-internal-header-content > div:last-child { width: 100%; justify-content: space-between; }
 }
