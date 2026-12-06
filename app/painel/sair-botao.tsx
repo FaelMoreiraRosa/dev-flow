@@ -2,8 +2,10 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useIdioma } from '../componentes/provedor-idioma';
 
 export default function SairBotao() {
+  const { t } = useIdioma();
   const router = useRouter();
   const [saindo, setSaindo] = useState(false);
 
@@ -25,7 +27,7 @@ export default function SairBotao() {
       onClick={sair}
       type="button"
     >
-      {saindo ? 'Saindo…' : 'Sair'}
+      {saindo ? t('Saindo…') : t('Sair')}
     </button>
   );
 }

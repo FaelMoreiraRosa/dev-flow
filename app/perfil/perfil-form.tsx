@@ -4,8 +4,10 @@ import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { chamarApi } from '../../src/api-cliente';
 import { perfilSchema } from '../../src/validations/usuario';
+import { useIdioma } from '../componentes/provedor-idioma';
 
 export default function PerfilForm({ nomeAtual }: { nomeAtual: string }) {
+  const { t } = useIdioma();
   const router = useRouter();
   const [nome, setNome] = useState(nomeAtual);
   const [erro, setErro] = useState<string | null>(null);
@@ -44,11 +46,11 @@ export default function PerfilForm({ nomeAtual }: { nomeAtual: string }) {
     <form className="space-y-4" noValidate onSubmit={enviar}>
       <div>
         <label className="mb-1.5 block text-sm font-semibold text-primary" htmlFor="perfil-nome">
-          Nome
+          {t('Nome')}
         </label>
         <input
           autoComplete="name"
-          className="min-h-11 w-full rounded-xl border border-default bg-surface-input px-4 text-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15"
+          className="field-control"
           disabled={enviando}
           id="perfil-nome"
           onChange={(e) => {
@@ -61,21 +63,21 @@ export default function PerfilForm({ nomeAtual }: { nomeAtual: string }) {
 
       {erro && (
         <p className="rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm text-danger" role="alert">
-          {erro}
+          {t(erro)}
         </p>
       )}
       {sucesso && (
         <p className="rounded-xl border border-success-border bg-success-surface px-4 py-3 text-sm text-success" role="status">
-          Nome atualizado.
+          {t('Nome atualizado.')}
         </p>
       )}
 
       <button
-        className="rounded-xl bg-action px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-action-hover disabled:cursor-wait disabled:bg-disabled"
+        className="button-primary"
         disabled={enviando}
         type="submit"
       >
-        {enviando ? 'Salvando…' : 'Salvar nome'}
+        {enviando ? t('Salvando…') : t('Salvar nome')}
       </button>
     </form>
   );

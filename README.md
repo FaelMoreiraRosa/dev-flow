@@ -22,10 +22,11 @@ Versão funcional, com:
 
 - cadastro, login e logout (sessão em cookie assinado; limite de tentativas contra força bruta);
 - projetos com progresso (tarefas concluídas / total) e contagem de tarefas vencidas;
-- tarefas com status, prazo, filtro por status e ordenação (nome, prazo, criação);
+- tarefas em quadro Kanban ou lista, com status, prazo, filtros e ordenação;
 - regras de prazo (tarefa dentro do prazo do projeto; projeto sem prazo, tarefa sem prazo);
 - isolamento total entre usuários;
-- perfil: editar nome e trocar senha (a troca desconecta os outros dispositivos).
+- perfil: editar nome e trocar senha (a troca desconecta os outros dispositivos);
+- tema claro e escuro, interface em português, inglês, espanhol e alemão.
 
 ## Como rodar
 

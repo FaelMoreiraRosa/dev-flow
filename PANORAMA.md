@@ -21,7 +21,7 @@ A aplicação permite:
 - TypeScript.
 - Tailwind CSS 4.
 - PostgreSQL 17.
-- Prisma ORM 8.0.0-rc.20, utilizando a API de contratos.
+- Prisma ORM 8 (CLI 8.0.0-rc.40 e pacotes PostgreSQL 8.0.0-rc.28), utilizando a API de contratos.
 - Zod 4 para validação.
 - Argon2id para hash de senhas.
 - jose para assinatura e verificação de JWT.

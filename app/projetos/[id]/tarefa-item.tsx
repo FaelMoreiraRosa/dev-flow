@@ -4,9 +4,11 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { chamarApi } from '../../../src/api-cliente';
 import type { TarefaDados } from '../../../src/tarefas/tarefas';
-import { formatarData } from '../../../src/validations/prazo';
+import { formatarDataIdioma } from '../../../src/i18n';
 import { ROTULOS_STATUS, STATUS_TAREFA, type StatusTarefa } from '../../../src/validations/tarefa';
+import { estaVencida } from '../../../src/tarefas/resumo';
 import TarefaForm from './tarefa-form';
+import { useIdioma } from '../../componentes/provedor-idioma';
 
 const coresStatus: Record<StatusTarefa, string> = {
   pendente: 'bg-surface-muted text-secondary',
@@ -18,16 +20,20 @@ const coresStatus: Record<StatusTarefa, string> = {
 export default function TarefaItem({
   tarefa,
   prazoProjeto,
-  vencida,
+  hoje,
+  layout = 'lista',
 }: {
   tarefa: TarefaDados;
   prazoProjeto: string | null;
-  vencida: boolean; // calculado no servidor (prazo passou e não está concluída)
+  hoje: string;
+  layout?: 'lista' | 'quadro';
 }) {
+  const { idioma, t } = useIdioma();
   const router = useRouter();
   const [editando, setEditando] = useState(false);
   const [ocupado, setOcupado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+  const vencida = estaVencida(tarefa, hoje);
 
   // Trata o resultado de uma chamada: volta ao login se a sessão acabou, mostra erro se falhou.
   function falhou(resultado: { ok: boolean; status?: number; mensagem?: string }): boolean {
@@ -54,7 +60,7 @@ export default function TarefaItem({
   }
 
   async function excluir() {
-    if (!window.confirm(`Excluir a tarefa "${tarefa.nome}"?`)) return;
+    if (!window.confirm(t('Excluir a tarefa “{nome}”?').replace('{nome}', tarefa.nome))) return;
     setErro(null);
     setOcupado(true);
     const resultado = await chamarApi(`/api/tarefas/${tarefa.id}`, 'DELETE');
@@ -64,7 +70,7 @@ export default function TarefaItem({
 
   if (editando) {
     return (
-      <li className="rounded-2xl border border-default bg-surface p-5 shadow-sm">
+      <li className="surface-panel p-5 sm:p-6">
         <TarefaForm
           aoConcluir={() => setEditando(false)}
           prazoProjeto={prazoProjeto}
@@ -76,29 +82,29 @@ export default function TarefaItem({
   }
 
   return (
-    <li className="rounded-2xl border border-default bg-surface p-5 shadow-sm">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <li className={`surface-panel transition ${layout === 'quadro' ? 'kanban-task-surface p-4' : 'p-5 sm:p-6'} ${vencida ? 'border-danger-border' : ''}`}>
+      <div className={`flex ${layout === 'quadro' ? 'flex-col-reverse items-start gap-2' : 'flex-wrap items-start justify-between gap-3'}`}>
         <div className="min-w-0">
-          <h3 className="font-semibold tracking-tight">{tarefa.nome}</h3>
+          <h3 className="font-semibold leading-5 tracking-tight">{tarefa.nome}</h3>
           {tarefa.descricao && <p className="mt-1 text-sm text-secondary">{tarefa.descricao}</p>}
           <p className="mt-2 flex flex-wrap items-center gap-2 text-xs font-medium text-secondary">
-            {tarefa.prazo ? `Prazo: ${formatarData(tarefa.prazo)}` : 'Sem prazo'}
+            {tarefa.prazo ? t('Prazo: {data}').replace('{data}', formatarDataIdioma(tarefa.prazo, idioma)) : t('Sem prazo')}
             {vencida && (
-              <span className="rounded-full bg-danger-surface px-2.5 py-0.5 font-semibold text-danger">Vencida</span>
+              <span className="rounded-full bg-danger-surface px-2.5 py-0.5 font-semibold text-danger">{t('Vencida')}</span>
             )}
           </p>
         </div>
         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${coresStatus[tarefa.status]}`}>
-          {ROTULOS_STATUS[tarefa.status]}
+          {t(ROTULOS_STATUS[tarefa.status])}
         </span>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      <div className={`mt-4 flex flex-wrap items-center gap-2 ${layout === 'quadro' ? 'border-t border-default pt-3' : ''}`}>
         <label className="sr-only" htmlFor={`status-${tarefa.id}`}>
-          Status da tarefa {tarefa.nome}
+          {t('Status da tarefa {nome}').replace('{nome}', tarefa.nome)}
         </label>
         <select
-          className="rounded-lg border border-default bg-surface-input px-3 py-1.5 text-sm"
+          className="field-control min-w-0 flex-1 py-2 sm:flex-none"
           disabled={ocupado}
           id={`status-${tarefa.id}`}
           onChange={(e) => mudarStatus(e.target.value)}
@@ -106,31 +112,31 @@ export default function TarefaItem({
         >
           {STATUS_TAREFA.map((status) => (
             <option key={status} value={status}>
-              {ROTULOS_STATUS[status]}
+              {t(ROTULOS_STATUS[status])}
             </option>
           ))}
         </select>
         <button
-          className="text-sm font-semibold text-primary underline underline-offset-4 disabled:opacity-60"
+          className="button-secondary min-h-9 px-3 py-1 text-xs disabled:opacity-60"
           disabled={ocupado}
           onClick={() => setEditando(true)}
           type="button"
         >
-          Editar
+          {t(layout === 'quadro' ? 'Abrir' : 'Editar')}
         </button>
         <button
-          className="text-sm font-semibold text-danger underline underline-offset-4 disabled:opacity-60"
+          className="button-secondary min-h-9 border-danger-border px-3 py-1 text-xs text-danger hover:bg-danger-surface disabled:opacity-60"
           disabled={ocupado}
           onClick={excluir}
           type="button"
         >
-          Excluir
+          {t('Excluir')}
         </button>
       </div>
 
       {erro && (
         <p className="mt-3 rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm text-danger" role="alert">
-          {erro}
+          {t(erro)}
         </p>
       )}
     </li>

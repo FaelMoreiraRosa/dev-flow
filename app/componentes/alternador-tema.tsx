@@ -1,6 +1,7 @@
 'use client';
 
 import { useTema } from './provedor-tema';
+import { useIdioma } from './provedor-idioma';
 
 type AlternadorTemaProps = {
   className?: string;
@@ -8,14 +9,16 @@ type AlternadorTemaProps = {
 
 export default function AlternadorTema({ className = '' }: AlternadorTemaProps) {
   const { tema, alternarTema } = useTema();
+  const { t } = useIdioma();
+  const descricaoTema = t(tema === 'dark' ? 'Tema escuro ativo' : 'Tema claro ativo');
 
   return (
     <button
-      aria-label="Alternar tema claro e escuro"
+      aria-label={t('Alternar tema claro e escuro')}
       aria-pressed={tema === 'dark'}
       className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-default bg-surface text-secondary transition hover:bg-surface-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand ${className}`}
       onClick={alternarTema}
-      title={`Tema ${tema === 'dark' ? 'escuro' : 'claro'} ativo`}
+      title={descricaoTema}
       type="button"
     >
       <svg
