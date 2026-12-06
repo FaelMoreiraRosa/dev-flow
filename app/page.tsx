@@ -111,24 +111,26 @@ export default async function Home() {
       <div className="landing-ambient landing-ambient-two" aria-hidden="true" />
 
       <header className="landing-header">
-        <div className="landing-header-inner mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
-          <Marca idioma={idioma} />
-          <nav aria-label={t('Navegação principal')} className="landing-nav flex items-center gap-3 sm:gap-5 lg:gap-7">
+        <div className="landing-header-inner mx-auto flex w-full max-w-7xl items-center gap-3 px-5 sm:gap-5 sm:px-8 lg:gap-7 lg:px-12">
+          <div className="landing-header-brand"><Marca idioma={idioma} /></div>
+          <nav aria-label={t('Navegação principal')} className="landing-nav ml-auto flex items-center gap-3 sm:gap-5 lg:gap-7">
             <a className="hidden text-sm font-medium text-secondary transition hover:text-primary sm:inline" href="#visao">{t('Visão geral')}</a>
             {primeiroNome ? (
               <>
-                <span className="text-xs font-medium text-secondary sm:text-sm">{interpolar(t('Bem-vindo, {nome}.'), { nome: primeiroNome })}</span>
+                <span className="landing-nav-welcome text-xs font-medium text-secondary sm:text-sm">{interpolar(t('Bem-vindo, {nome}.'), { nome: primeiroNome })}</span>
                 <Link className="landing-button landing-button-small" href="/painel">{t('Abrir painel')}<span aria-hidden="true">↗</span></Link>
               </>
-            ) : <Link className="text-sm font-medium text-secondary transition hover:text-primary" href="/login">{t('Entrar')}</Link>}
+            ) : <Link className="landing-nav-login text-sm font-medium text-secondary transition hover:text-primary" href="/login">{t('Entrar')}</Link>}
+          </nav>
+          <div className="landing-header-tools flex items-center gap-3 sm:gap-5 lg:gap-7">
             <SeletorIdioma />
             <AlternadorTema className="landing-theme-toggle" />
-            {!primeiroNome && <Link className="landing-button landing-button-small" href="/cadastro">{t('Criar conta')}<span aria-hidden="true">↗</span></Link>}
-          </nav>
+          </div>
+          {!primeiroNome && <Link className="landing-button landing-button-small landing-header-cta" href="/cadastro">{t('Criar conta')}<span aria-hidden="true">↗</span></Link>}
         </div>
       </header>
 
-      <section id="visao" className="landing-hero mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-20 xl:grid-cols-[0.85fr_1.15fr] lg:gap-8 xl:gap-10 lg:px-12 lg:pb-28 lg:pt-24">
+      <section id="visao" className="landing-hero mx-auto grid w-full grid-cols-1 max-w-7xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-20 xl:grid-cols-[0.85fr_1.15fr] lg:gap-8 xl:gap-10 lg:px-12 lg:pb-28 lg:pt-24">
         <div className="landing-copy">
           <div className="landing-eyebrow"><span className="landing-eyebrow-dot" />{t('Menos dispersão, mais progresso')}</div>
           <h1 className="landing-title mt-7">{t('Tire seus projetos da cabeça.')} <span>{t('E coloque em fluxo.')}</span></h1>

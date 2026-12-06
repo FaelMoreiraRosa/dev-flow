@@ -496,33 +496,55 @@ main.min-h-screen.bg-page:not(.landing-page) {
 .landing-footer { border-top: 1px solid rgba(169, 178, 224, 0.11); background: rgba(8, 10, 23, 0.72); }
 .landing-footer .text-muted { color: #7883a3; }
 
+.landing-copy, .landing-visual { min-width: 0; }
+
 @media (max-width: 700px) {
-  .landing-header-inner { min-height: 0; flex-wrap: wrap; row-gap: 0.5rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
-  .landing-nav { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+  /* Cabeçalho em duas linhas: marca + preferências; depois Entrar e Criar conta lado a lado. */
+  .landing-header-inner { display: grid; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "brand tools" "nav cta"; gap: 0.75rem 0.5rem; padding-top: 0.75rem; padding-bottom: 0.9rem; }
+  .landing-header-inner:not(:has(.landing-header-cta)) { grid-template-areas: "brand tools" "nav nav"; }
+  .landing-header-brand { grid-area: brand; min-width: 0; }
+  .landing-header-tools { grid-area: tools; justify-content: flex-end; gap: 0.5rem; }
+  .landing-nav { grid-area: nav; margin-left: 0; gap: 0.5rem; }
   .landing-nav > a[href="#visao"] { display: none; }
-  .landing-nav .field-control { width: 5.2rem; padding-left: 1.8rem; font-size: 0.66rem; }
-  .landing-nav .landing-button-small { min-height: 2.45rem; padding: 0.5rem 0.65rem; font-size: 0.7rem; }
+  .landing-nav-login { display: inline-flex; width: 100%; min-height: 2.75rem; align-items: center; justify-content: center; border: 1px solid var(--border-strong); border-radius: 0.75rem; background: var(--surface); color: var(--text-primary); font-size: 0.85rem; font-weight: 650; }
+  .landing-nav-welcome { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .landing-header-cta { grid-area: cta; width: 100%; min-height: 2.75rem; font-size: 0.85rem; }
+  .landing-header-tools select { min-height: 2.5rem; }
+  .landing-header-tools .landing-theme-toggle { width: 2.5rem; height: 2.5rem; }
+
   .landing-hero { gap: 2.5rem; padding-top: 2rem; }
+  .landing-eyebrow { max-width: 100%; font-size: 0.62rem; letter-spacing: 0.12em; }
   .landing-title { max-width: 14ch; font-size: clamp(2.55rem, 9vw, 3.65rem); line-height: 1.02; }
+  .landing-proof { column-gap: 1.25rem; }
   .landing-visual { padding: 0.8rem 0 1rem; }
   .landing-visual-caption { margin-left: 0.1rem; font-size: 0.58rem; letter-spacing: 0.1em; }
   .landing-product-content { padding: 0.9rem; }
   .landing-windowbar { min-height: 2.4rem; }
-  .landing-board { grid-template-columns: repeat(4, minmax(7rem, 1fr)); overflow-x: auto; gap: 0.35rem; padding-bottom: 0.35rem; }
-  .landing-column { padding: 0.4rem; }
-  .landing-column-heading { gap: 0.22rem; font-size: 0.5rem; }
-  .landing-task-card { min-height: 4.7rem; padding: 0.4rem; }
-  .landing-task-card p { font-size: 0.54rem; }
+
+  /* Quadro em 2x2 no celular: tudo cabe na tela e o texto continua legível. */
+  .landing-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin: 1.1rem 0 0; }
+  .landing-column { padding: 0.45rem; }
+  .landing-column-heading { gap: 0.3rem; padding-right: 0.2rem; font-size: 0.62rem; }
+  .landing-column-heading span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .landing-column-heading b { font-size: 0.58rem; }
+  .landing-task-card { min-height: 0; padding: 0.5rem; }
+  .landing-task-card p { min-height: 2.7em; font-size: 0.68rem; }
+  .landing-task-type { font-size: 0.54rem; }
+  .landing-task-meta { font-size: 0.6rem; }
+  .landing-task-avatar { width: 1.1rem; height: 1.1rem; font-size: 0.52rem; }
+
   .landing-visual-metrics { flex-wrap: wrap; justify-content: flex-start; gap: 0.5rem; }
-  .landing-visual-metrics .landing-float-card { padding: 0.5rem 0.65rem; font-size: 0.6rem; }
-  .landing-cta-panel { align-items: flex-start; flex-direction: column; }
+  .landing-visual-metrics .landing-float-card { padding: 0.5rem 0.65rem; font-size: 0.65rem; }
+  .landing-feature-card { min-height: 0; }
+  .landing-cta-panel { align-items: stretch; flex-direction: column; gap: 1.25rem; }
+  .landing-cta-panel .landing-button { width: 100%; }
 }
 
 @media (max-width: 390px) {
-  .landing-title { font-size: 2.5rem; }
-  .landing-board { grid-template-columns: repeat(4, minmax(7.5rem, 1fr)); gap: 0.3rem; padding-bottom: 0.25rem; }
-  .landing-column-heading { font-size: 0.45rem; }
-  .landing-task-card p { font-size: 0.49rem; }
+  .landing-title { font-size: clamp(2.15rem, 10.6vw, 2.5rem); }
+  .landing-lead { font-size: 0.95rem; }
+  .landing-product-content { padding: 0.75rem; }
+  .landing-project-title-row h2 { font-size: 1.3rem; }
 }
 
 
