@@ -81,7 +81,7 @@ export default function VisualizacaoTarefas({
             {statusKanban.map((status) => {
               const tarefasDaColuna = tarefasVisiveis.filter((tarefa) => tarefa.status === status);
               return (
-                <section key={status} aria-labelledby={`coluna-${status}`} className="min-h-52 rounded-2xl border border-default bg-surface-muted/60 p-3">
+                <section key={status} aria-labelledby={`coluna-${status}`} className={`kanban-column-surface kanban-column-surface-${status} min-h-52`}>
                   <header className="flex items-center justify-between gap-2 px-1 pb-3">
                     <h3 className="text-sm font-semibold" id={`coluna-${status}`}>{t(ROTULOS_STATUS[status])}</h3>
                     <span aria-label={`${tarefasDaColuna.length} ${t('Tarefas').toLocaleLowerCase(idioma)}`} className="rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-secondary">{tarefasDaColuna.length}</span>

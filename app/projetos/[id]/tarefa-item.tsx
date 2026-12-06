@@ -82,7 +82,7 @@ export default function TarefaItem({
   }
 
   return (
-    <li className={`surface-panel transition ${layout === 'quadro' ? 'p-4' : 'p-5 sm:p-6'} ${vencida ? 'border-danger-border' : ''}`}>
+    <li className={`surface-panel transition ${layout === 'quadro' ? 'kanban-task-surface p-4' : 'p-5 sm:p-6'} ${vencida ? 'border-danger-border' : ''}`}>
       <div className={`flex ${layout === 'quadro' ? 'flex-col-reverse items-start gap-2' : 'flex-wrap items-start justify-between gap-3'}`}>
         <div className="min-w-0">
           <h3 className="font-semibold leading-5 tracking-tight">{tarefa.nome}</h3>

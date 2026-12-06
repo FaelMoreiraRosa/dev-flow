@@ -13,8 +13,9 @@ export default async function Cabecalho({ nome }: { nome: string }) {
     <header className="border-b border-default bg-surface/85">
       <div className="mx-auto flex min-h-[4.5rem] w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         <div className="flex min-w-0 items-center gap-8">
-          <MarcaDevFlow href="/painel" label={t('DevFlow, painel')} compacta />
+          <MarcaDevFlow href="/" label={t('DevFlow, página inicial')} compacta />
           <nav aria-label={t('Navegação principal')} className="hidden items-center gap-1 sm:flex">
+            <Link className="rounded-lg px-3 py-2 text-sm font-medium text-secondary transition hover:bg-surface-muted hover:text-primary" href="/">{t('Página inicial')}</Link>
             <Link className="rounded-lg bg-brand-soft px-3 py-2 text-sm font-semibold text-brand" href="/painel">{t('Projetos')}</Link>
           </nav>
         </div>

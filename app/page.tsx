@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import SeletorIdioma from './componentes/seletor-idioma';
+import AlternadorTema from './componentes/alternador-tema';
 import MarcaDevFlow from './componentes/marca-devflow';
 import { traduzir, type Idioma } from '../src/i18n';
 import { obterIdioma } from '../src/idioma-servidor';
@@ -34,40 +35,44 @@ function PainelProjeto({ idioma }: { idioma: Idioma }) {
         </div>
 
         <div className="landing-progress-block">
-          <div className="landing-progress-label"><span>{t('Progresso')}</span><strong>68%</strong></div>
+          <div className="landing-progress-label"><span>{t('Progresso')}</span><strong>25%</strong></div>
           <div className="landing-progress-track"><span /></div>
         </div>
 
-        <div className="landing-board" aria-label={t('Tarefas')}>
-          <div className="landing-column">
-            <div className="landing-column-heading"><i className="todo" /><span>{t('Pendente')}</span><b>02</b></div>
-            <article className="landing-task-card">
+        <div className="landing-board" aria-label={t('Quadro Kanban de tarefas')}>
+          <div className="landing-column kanban-column-surface kanban-column-surface-pendente">
+            <div className="landing-column-heading"><i className="todo" /><span>{t('Pendente')}</span><b>01</b></div>
+            <article className="landing-task-card kanban-task-surface">
               <span className="landing-task-type">UI</span>
               <p>{t('Revisar página inicial')}</p>
               <div className="landing-task-meta"><span className="landing-task-avatar purple">R</span><span>{t('Hoje')}</span></div>
             </article>
-            <article className="landing-task-card landing-task-muted">
-              <span className="landing-task-type">DOC</span>
-              <p>{t('Publicar primeira versão')}</p>
-              <div className="landing-task-meta"><span className="landing-task-avatar blue">M</span><span>{t('Qui')}</span></div>
-            </article>
           </div>
 
-          <div className="landing-column">
+          <div className="landing-column kanban-column-surface kanban-column-surface-em_andamento">
             <div className="landing-column-heading"><i className="doing" /><span>{t('Em andamento')}</span><b>01</b></div>
-            <article className="landing-task-card landing-task-highlight">
+            <article className="landing-task-card kanban-task-surface landing-task-highlight">
               <span className="landing-task-type">PLAN</span>
               <p>{t('Definir estrutura do projeto')}</p>
-              <div className="landing-task-meta"><span className="landing-task-avatar green">R</span><span>{t('Esta semana')}</span></div>
+              <div className="landing-task-meta"><span className="landing-task-avatar lavender">R</span><span>{t('Esta semana')}</span></div>
             </article>
           </div>
 
-          <div className="landing-column">
+          <div className="landing-column kanban-column-surface kanban-column-surface-atrasada">
+            <div className="landing-column-heading"><i className="late" /><span>{t('Atrasada')}</span><b>01</b></div>
+            <article className="landing-task-card kanban-task-surface">
+              <span className="landing-task-type">DOC</span>
+              <p>{t('Publicar primeira versão')}</p>
+              <div className="landing-task-meta"><span className="landing-task-avatar blue">M</span><span>{t('Vencida')}</span></div>
+            </article>
+          </div>
+
+          <div className="landing-column kanban-column-surface kanban-column-surface-concluida">
             <div className="landing-column-heading"><i className="done" /><span>{t('Concluída')}</span><b>01</b></div>
-            <article className="landing-task-card">
+            <article className="landing-task-card kanban-task-surface">
               <span className="landing-task-type">SETUP</span>
-              <p>{t('Definir estrutura do projeto')}</p>
-              <div className="landing-task-meta"><span className="landing-task-avatar lavender">✓</span><span>{t('Feito')}</span></div>
+              <p>{t('Preparar ambiente de desenvolvimento')}</p>
+              <div className="landing-task-meta"><span className="landing-task-avatar green">✓</span><span>{t('Feito')}</span></div>
             </article>
           </div>
         </div>
@@ -104,6 +109,7 @@ export default async function Home() {
             <a className="hidden text-sm font-medium text-secondary transition hover:text-primary sm:inline" href="#visao">{t('Visão geral')}</a>
             <Link className="text-sm font-medium text-secondary transition hover:text-primary" href="/login">{t('Entrar')}</Link>
             <SeletorIdioma />
+            <AlternadorTema className="landing-theme-toggle" />
             <Link className="landing-button landing-button-small" href="/cadastro">{t('Criar conta')}<span aria-hidden="true">↗</span></Link>
           </nav>
         </div>
@@ -129,7 +135,7 @@ export default async function Home() {
           <div className="landing-visual-caption"><span className="landing-caption-mark" />{t('Prévia ilustrativa do espaço de trabalho')}</div>
           <PainelProjeto idioma={idioma} />
           <div className="landing-float-card landing-float-top" aria-hidden="true"><span className="landing-float-icon">↗</span><span>{t('No caminho certo')}</span></div>
-          <div className="landing-float-card landing-float-bottom" aria-hidden="true"><span className="landing-float-bars"><i /><i /><i /></span><span>{t('Progresso')} <b>68%</b></span></div>
+          <div className="landing-float-card landing-float-bottom" aria-hidden="true"><span className="landing-float-bars"><i /><i /><i /></span><span>{t('Progresso')} <b>25%</b></span></div>
         </div>
       </section>
 
