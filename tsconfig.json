@@ -36,11 +36,6 @@
   ],
   "exclude": [
     "node_modules",
-    "node_modules.before-prisma-fix",
-    "migrations.backup-antes-upgrade",
-    "src/prisma.backup-antes-upgrade",
-    "contract-hash-inputs.ts",
-    "data-type-in-contract.ts",
     "migrations/app/20261013T0017_initial_schema/migration.ts",
     "migrations/app/20261029T0029_contract_hash_transition/migration.ts"
   ]
