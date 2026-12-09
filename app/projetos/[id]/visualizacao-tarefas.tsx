@@ -166,7 +166,8 @@ export default function VisualizacaoTarefas({
                     <span aria-label={`${tarefasDaColuna.length} ${t('Tarefas').toLocaleLowerCase(idioma)}`} className="rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-secondary">{tarefasDaColuna.length}</span>
                   </header>
                   {tarefasDaColuna.length ? (
-                    <ul className="space-y-3">
+                    // A lista rola dentro da coluna: o quadro não cresce sem limite quando há muitos cards.
+                    <ul aria-labelledby={`coluna-${status}`} className="kanban-coluna-lista space-y-3" tabIndex={0}>
                       {tarefasDaColuna.map((tarefa) => (
                         <TarefaItem
                           key={tarefa.id}
