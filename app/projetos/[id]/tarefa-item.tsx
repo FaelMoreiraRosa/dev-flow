@@ -10,6 +10,16 @@ import { estaVencida } from '../../../src/tarefas/resumo';
 import TarefaForm from './tarefa-form';
 import { useIdioma } from '../../componentes/provedor-idioma';
 
+// O PUT recebe a tarefa inteira; só o status muda. Usado pelo seletor e pelo arrastar do quadro.
+export function salvarStatus(tarefa: TarefaDados, status: string) {
+  return chamarApi(`/api/tarefas/${tarefa.id}`, 'PUT', {
+    nome: tarefa.nome,
+    descricao: tarefa.descricao,
+    prazo: tarefa.prazo,
+    status,
+  });
+}
+
 const coresStatus: Record<StatusTarefa, string> = {
   pendente: 'bg-surface-muted text-secondary',
   em_andamento: 'bg-info-surface text-info',
@@ -22,11 +32,17 @@ export default function TarefaItem({
   prazoProjeto,
   hoje,
   layout = 'lista',
+  arrastando = false,
+  aoIniciarArraste,
+  aoTerminarArraste,
 }: {
   tarefa: TarefaDados;
   prazoProjeto: string | null;
   hoje: string;
   layout?: 'lista' | 'quadro';
+  arrastando?: boolean;
+  aoIniciarArraste?: () => void;
+  aoTerminarArraste?: () => void;
 }) {
   const { idioma, t } = useIdioma();
   const router = useRouter();
@@ -47,13 +63,7 @@ export default function TarefaItem({
   async function mudarStatus(status: string) {
     setErro(null);
     setOcupado(true);
-    // O PUT recebe a tarefa inteira; só o status muda.
-    const resultado = await chamarApi(`/api/tarefas/${tarefa.id}`, 'PUT', {
-      nome: tarefa.nome,
-      descricao: tarefa.descricao,
-      prazo: tarefa.prazo,
-      status,
-    });
+    const resultado = await salvarStatus(tarefa, status);
     if (falhou(resultado)) return;
     setOcupado(false);
     router.refresh();
@@ -81,8 +91,20 @@ export default function TarefaItem({
     );
   }
 
+  const arrastavel = layout === 'quadro' && !ocupado && aoIniciarArraste !== undefined;
+
   return (
-    <li className={`surface-panel transition ${layout === 'quadro' ? 'kanban-task-surface p-4' : 'p-5 sm:p-6'} ${vencida ? 'border-danger-border' : ''}`}>
+    <li
+      className={`surface-panel transition ${layout === 'quadro' ? 'kanban-task-surface p-4' : 'p-5 sm:p-6'} ${vencida ? 'border-danger-border' : ''} ${arrastavel ? 'kanban-task-arrastavel' : ''} ${arrastando ? 'kanban-task-arrastando' : ''}`}
+      draggable={arrastavel}
+      onDragEnd={aoTerminarArraste}
+      onDragStart={(evento) => {
+        if (!arrastavel) return;
+        evento.dataTransfer.effectAllowed = 'move';
+        evento.dataTransfer.setData('text/plain', String(tarefa.id));
+        aoIniciarArraste?.();
+      }}
+    >
       <div className={`flex ${layout === 'quadro' ? 'flex-col-reverse items-start gap-2' : 'flex-wrap items-start justify-between gap-3'}`}>
         <div className="min-w-0">
           <h3 className="font-semibold leading-5 tracking-tight">{tarefa.nome}</h3>
