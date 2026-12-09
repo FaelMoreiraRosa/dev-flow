@@ -673,6 +673,20 @@ main.min-h-screen.bg-page:not(.landing-page) {
 .kanban-task-arrastavel:active { cursor: grabbing; }
 .kanban-task-arrastavel select, .kanban-task-arrastavel button { cursor: pointer; }
 .kanban-task-arrastando { opacity: 0.45; }
+/* Cada coluna mostra uns 4 cards; o resto fica numa rolagem dentro da própria coluna.
+   O limite pela altura da janela mantém a coluna inteira na tela em monitores mais baixos.
+   position: relative faz os rótulos escondidos (sr-only, que são absolute) ficarem dentro
+   da rolagem; sem isso eles escapam e continuam esticando a página. */
+.kanban-coluna-lista {
+  position: relative;
+  max-height: min(60rem, calc(100vh - 8rem));
+  overflow-y: auto;
+  margin-right: -0.35rem;
+  padding-right: 0.35rem;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text-muted) 45%, transparent) transparent;
+}
+.kanban-coluna-lista:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 0.6rem; }
 
 @media (max-width: 700px) {
   .landing-nav .landing-theme-toggle { width: 2.15rem; height: 2.15rem; }
