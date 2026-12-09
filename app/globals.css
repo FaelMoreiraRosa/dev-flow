@@ -127,6 +127,16 @@
   --font-mono: "SFMono-Regular", Consolas, monospace;
 }
 
+/* As cores de borda do tema viram classes border-border-default e border-border-strong.
+   Os componentes usam os nomes curtos border-default e border-strong; sem estas duas
+   classes, a borda caía na cor do texto (quase branca no tema escuro). */
+@utility border-default {
+  border-color: var(--border-default);
+}
+@utility border-strong {
+  border-color: var(--border-strong);
+}
+
 html {
   min-height: 100%;
   background: var(--page);
