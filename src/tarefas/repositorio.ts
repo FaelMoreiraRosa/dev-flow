@@ -80,6 +80,17 @@ export const repositorioTarefas = {
     return linha !== null;
   },
 
+  // Tarefas de vários projetos de uma vez só, para a lista "O que vence" do painel (o filtro por prazo é feito em montarAgenda).
+  // Quem chama deve passar apenas ids de projetos que já sabe serem do usuário.
+  async listarParaAgenda(projetoIds: number[]) {
+    if (projetoIds.length === 0) return [];
+    return tarefas
+      .where((t) => t.projetoId.in(projetoIds))
+      .select('id', 'projetoId', 'nome', 'status', 'prazo')
+      .all()
+      .toArray();
+  },
+
   // Contagens de vários projetos de uma vez só (uma consulta, em vez de uma por projeto).
   // Quem chama deve passar apenas ids de projetos que já sabe serem do usuário.
   async resumosDosProjetos(projetoIds: number[], hoje: string): Promise<Record<number, ResumoProjeto>> {

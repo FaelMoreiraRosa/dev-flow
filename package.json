@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node tests/cadastro-usuario.test.ts && node tests/cadastro-ui.test.ts && node tests/sessao.test.ts && node tests/login.test.ts && node tests/prazo.test.ts && node tests/projetos.test.ts && node tests/tarefas.test.ts && node tests/api-cliente.test.ts && node tests/limite-tentativas.test.ts && node tests/resumo.test.ts && node tests/filtros.test.ts && node tests/perfil.test.ts",
+    "test": "node tests/cadastro-usuario.test.ts && node tests/cadastro-ui.test.ts && node tests/sessao.test.ts && node tests/login.test.ts && node tests/prazo.test.ts && node tests/projetos.test.ts && node tests/tarefas.test.ts && node tests/api-cliente.test.ts && node tests/limite-tentativas.test.ts && node tests/resumo.test.ts && node tests/filtros.test.ts && node tests/perfil.test.ts && node tests/agenda.test.ts",
     "contract:emit": "prisma contract emit"
   },
   "dependencies": {

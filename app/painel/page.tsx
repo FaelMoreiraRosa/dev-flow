@@ -3,10 +3,12 @@ import { redirect } from 'next/navigation';
 import { repositorioProjetos } from '../../src/projetos/repositorio';
 import { repositorioTarefas } from '../../src/tarefas/repositorio';
 import { hoje } from '../../src/validations/hoje';
+import { montarAgenda } from '../../src/tarefas/agenda';
 import { obterUsuarioLogado } from '../../src/sessao/usuario-logado';
 import BarraProgresso from '../componentes/barra-progresso';
 import ProjetoForm from '../projetos/projeto-form';
 import Cabecalho from './cabecalho';
+import OQueVence from './o-que-vence';
 import { formatarDataIdioma, interpolar, traduzir } from '../../src/i18n';
 import { obterIdioma } from '../../src/idioma-servidor';
 
@@ -17,9 +19,16 @@ export default async function PainelPage() {
   if (!usuario) redirect('/login');
 
   const projetos = await repositorioProjetos.listar(usuario.id);
-  const resumos = await repositorioTarefas.resumosDosProjetos(
-    projetos.map((projeto) => projeto.id),
-    hoje(),
+  const projetoIds = projetos.map((projeto) => projeto.id);
+  const dataHoje = hoje();
+  const [resumos, tarefasDaAgenda] = await Promise.all([
+    repositorioTarefas.resumosDosProjetos(projetoIds, dataHoje),
+    repositorioTarefas.listarParaAgenda(projetoIds),
+  ]);
+  const nomesProjetos = new Map(projetos.map((projeto) => [projeto.id, projeto.nome]));
+  const agenda = montarAgenda(
+    tarefasDaAgenda.map((tarefa) => ({ ...tarefa, projetoNome: nomesProjetos.get(tarefa.projetoId) ?? '' })),
+    dataHoje,
   );
   const totais = Object.values(resumos).reduce(
     (total, resumo) => ({
@@ -78,6 +87,8 @@ export default async function PainelPage() {
             <p className="mt-1 text-xs text-muted">{t('Precisam de atenção')}</p>
           </article>
         </div>
+
+        {projetos.length > 0 && <OQueVence agenda={agenda} idioma={idioma} />}
 
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
           <section aria-labelledby="projetos-titulo">
